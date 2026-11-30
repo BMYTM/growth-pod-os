@@ -613,7 +613,7 @@ const RECIPES = [
 const SECTOR_NAMES = { retail: 'Retail & F&B', fashion: 'Fashion & lifestyle', property: 'Property', bfsi: 'Banking & insurance', fmcg: 'FMCG', b2b: 'B2B services', gov: 'Government' };
 
 // ===== Deal Desk (lite) — the submission version of Growth Pod OS =====
-const LKEY = 'deal-desk-lite-v1';
+const LKEY = 'deal-desk-lite-v2';
 let L; try { L = JSON.parse(localStorage.getItem(LKEY)) || LITE_SEED(); } catch (e) { L = LITE_SEED(); }
 const lsave = () => { try { localStorage.setItem(LKEY, JSON.stringify(L)); } catch (e) { /* storage blocked */ } };
 let AIKEY = ''; // held in memory only, never saved

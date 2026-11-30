@@ -1,5 +1,5 @@
 // ===== Deal Desk (lite) — the submission version of Growth Pod OS =====
-const LKEY = 'deal-desk-lite-v1';
+const LKEY = 'deal-desk-lite-v2';
 let L; try { L = JSON.parse(localStorage.getItem(LKEY)) || LITE_SEED(); } catch (e) { L = LITE_SEED(); }
 const lsave = () => { try { localStorage.setItem(LKEY, JSON.stringify(L)); } catch (e) { /* storage blocked */ } };
 let AIKEY = ''; // held in memory only, never saved
