@@ -59,7 +59,7 @@ function nav() {
   let n = 0;
   const a = (k) => { const i = TABS.findIndex((t) => t[0] === k); n += 1; return `<a href="#${k}" class="${k === current ? 'on' : ''}"><span class="num">${String(n).padStart(2, '0')}</span>${TABS[i][1]}</a>`; };
   const core = CORE.map(a).join(''); const ext = TABS.filter((t) => !CORE.includes(t[0])).map((t) => a(t[0])).join('');
-  $('#nav').innerHTML = `<button data-act="gstart" class="tourbtn">▶ Guided tour</button><div class="ng">Core asset · 10 min</div>${core}<div class="ng">Extensions · optional</div>${ext}`;
+  $('#nav').innerHTML = `<a href="../" class="back">← Back to Deal Desk</a><button data-act="gstart" class="tourbtn">▶ Guided tour</button><div class="ng">Core asset · 10 min</div>${core}<div class="ng">Extensions · optional</div>${ext}`;
 }
 function render() {
   if (!TABS.find((t) => t[0] === current)) current = 'home';

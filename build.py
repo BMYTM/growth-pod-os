@@ -1,4 +1,4 @@
-"""Bundle src/ into one self-contained index.html (works offline and on GitHub Pages)."""
+"""Bundle src/ into the full system at full/index.html (works offline and on GitHub Pages)."""
 import pathlib
 root = pathlib.Path(__file__).parent
 src = root / "src"
@@ -26,5 +26,6 @@ html = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-(root / "index.html").write_text(html)
+(root / "full").mkdir(exist_ok=True)
+(root / "full" / "index.html").write_text(html)
 print("built", len(html), "bytes")
