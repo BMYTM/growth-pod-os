@@ -14,8 +14,8 @@ Press **▶ Tour**. Eight steps show what the brief asks, where to look, and the
 |---|---|
 | Deal check | Tests the pilot and the alternatives: margin vs the 35% rule, cash before acceptance, the discount request — in plain words |
 | Funnel & tracking | Reality check on THB 12m, plans backwards from target to weekly calls, meetings and discoveries (conversion rates editable), then tracks each week against plan |
-| Agent pod | Five working BD agents as extra hands for a 3.5-person pod: Prospecting, Outreach (English/Thai), Discovery prep, Proposal, Follow-up & CRM — plus the capacity they add |
-| Reusable solutions | Eight new offers built mostly from Jenosize's existing products |
+| Agent pod | Enterprise Sales Pack: five proposed AIEM roles for consultative B2B selling — Scout (account intelligence), Kla (outbound, Thai/English), Jai (discovery copilot), Plan (proposal & SOW), Kom (deal desk, delivery hours, forecast) — plus the capacity they add |
+| Reusable solutions | Eight offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync, Retail Media Growth), each ending in a recurring product |
 | Answer sheet | Every requirement, one line, live |
 | Checks | 52 number tests + live checks on data and agents |
 

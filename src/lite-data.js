@@ -17,7 +17,7 @@ const LITE_SEED = () => ({
     outreach: { label: 'Writing outreach & follow-ups', role: 'BD', base: 6, cut: 0.6 },
     discovery: { label: 'Discovery meeting prep', role: 'BD + Solution', base: 4, cut: 0.5 },
     proposal: { label: 'Detailed proposal writing', role: 'Solution', base: 12, cut: 0.5 },
-    crm: { label: 'CRM updates & forecast', role: 'BD + Head', base: 4, cut: 0.6 },
+    dealdesk: { label: 'Deal checks, approvals & forecast', role: 'Finance + Head', base: 4, cut: 0.6 },
   },
   accounts: [ // fictional sample accounts — no real companies
     { name: 'Retail Group A', sector: 'retail', outlets: 80, line: true, loyalty: false, trigger: 'New CMO hired this year' },
@@ -33,12 +33,13 @@ const LITE_SEED = () => ({
   disc: { account: 'Retail Group A', recipe: 'r1', who: { CEO: true, CMO: true, CTO: true, CFO: false } },
   prop: { account: 'Retail Group A', recipe: 'r1', pain: 'Repeat purchase flat; campaign ROI not provable (client view — baseline not yet measured)', baseline: false, data: false, budget: '2–3m', timeline: '12 weeks', structure: 1 },
   crmDeals: [
-    { name: 'Qualified opp 1', stage: 'Qualified', days: 21, next: '', value: 2000000 },
-    { name: 'Qualified opp 2', stage: 'Proposal', days: 9, next: 'Review call 4 Dec', value: 2000000 },
-    { name: 'Qualified opp 3', stage: 'Qualified', days: 48, next: '', value: 2000000 },
-    { name: 'Discovery 1', stage: 'Discovery', days: 70, next: '', value: 2000000 },
-    { name: 'Discovery 2', stage: 'Discovery', days: 6, next: 'Send data checklist', value: 2000000 },
+    { name: 'Retail Group A pilot', stage: 'Proposal', days: 9, next: 'Review call 4 Dec', value: 2750000, agents: 0 },
+    { name: 'F&B Chain B – AIEM Data', stage: 'Qualified', days: 21, next: '', value: 3280000, agents: 2 },
+    { name: 'Insurer H – AIEM Commerce', stage: 'Qualified', days: 48, next: '', value: 3280000, agents: 2 },
+    { name: 'Bakery Chain D', stage: 'Discovery', days: 70, next: '', value: 2000000, agents: 1 },
+    { name: 'Fashion Group E', stage: 'Discovery', days: 6, next: 'Send data checklist', value: 2000000, agents: 1 },
   ],
+  delivery: { hoursPerWeek: 120, setupPerAgent: 371, setupWeeks: 8 },
   agentOut: {},
   weekly: { forecastCall: 4000000 },
 });
@@ -46,13 +47,13 @@ const LITE_SEED = () => ({
 // ---------- Solution recipes: new offers built from Jenosize's existing products ----------
 // Product names from jenosize.com (read 30 Nov 2026). Capabilities beyond the site's own descriptions are marked "to confirm".
 const RECIPES = [
-  { id: 'r1', name: 'Retail Repeat-Growth Pilot', sector: 'retail', buyer: 'CEO / CMO of 50–300-outlet retail & F&B chains', problem: 'Repeat purchase flat; campaign ROI not provable', reuse: ['Jenosize Growth Cloud', 'LINE OA (LINE Agency Partner)', 'Gamification & Loyalty', 'Consulting'], build: 'Holdout-store measurement template; POS identity match', anchor: true },
-  { id: 'r2', name: 'Store Staff Sell-More Kit', sector: 'retail', buyer: 'COO / HR of chains with large store teams', problem: 'Staff don’t push member sign-ups or upsell; incentives are manual', reuse: ['HappyWork (people platform)', 'Gamification & Loyalty', 'Jenosize Growth Cloud'], build: 'Staff leaderboard linked to sign-ups (HappyWork integration to confirm)' },
-  { id: 'r3', name: '24/7 AI Sales Desk', sector: 'property', buyer: 'Sales heads at developers, insurers, auto dealers', problem: 'Leads go cold before sales calls back', reuse: ['AIEM (AI Employee)', 'SaleSync', 'LINE OA'], build: 'Lead-qualification script per sector; hand-off rules to human sales' },
-  { id: 'r4', name: 'Brand Retail-Media Accelerator', sector: 'fmcg', buyer: 'CMO / trade marketing at FMCG brands', problem: 'Retail-media and promo spend without sell-out proof', reuse: ['Retail Media Growth', 'Creative & Marketing', 'Jenosize Growth Cloud'], build: 'Promo-lift measurement with retailer data' },
-  { id: 'r5', name: 'Chat-to-Order Concierge', sector: 'fashion', buyer: 'E-commerce heads at F&B, fashion, beauty brands', problem: 'Chat enquiries don’t convert to orders', reuse: ['Agentic Commerce', 'AIEM (AI Employee)', 'LINE OA'], build: 'Catalogue + order hand-off to the client’s shop (to confirm)' },
-  { id: 'r6', name: 'Event-to-Pipeline Engine', sector: 'b2b', buyer: 'B2B marketing heads running trade shows', problem: 'Booth leads lost in spreadsheets; no follow-up within 24h', reuse: ['Event services', 'SaleSync', 'Jenosize Growth Cloud'], build: 'QR lead capture + same-day follow-up journeys' },
-  { id: 'r7', name: 'Frontline Hiring Engine', sector: 'retail', buyer: 'HR heads of chains with high staff turnover', problem: 'Store roles stay vacant; hiring is slow and manual', reuse: ['HappyRecruit.AI', 'HappyWork', 'AIEM (AI Employee)'], build: 'Screening flow for store roles (capabilities to confirm)' },
-  { id: 'r8', name: 'Public Programme Growth Kit', sector: 'gov', buyer: 'Agencies running SME or export programmes', problem: 'Programme impact hard to show; TOR-driven buying', reuse: ['Consulting', 'Technology & AI', 'Event services'], build: 'Participant funnel + outcome dashboard' },
+  { id: 'r1', name: 'Retail Repeat-Growth Pilot', sector: 'retail', buyer: 'CEO / CMO of 50–300-outlet retail & F&B chains', problem: 'Repeat purchase flat; campaign ROI not provable', reuse: ['Growth X-Ray (retail edition)', 'Growth Cloud: CRM, ChatHub, Loyalty', 'AIEM Nara (loyalty & CRM)', 'Gamification & Loyalty'], build: 'Holdout-store measurement kit', next: 'AIEM Data package (Nara + Panya)', anchor: true },
+  { id: 'r2', name: 'Store Staff Sell-More', sector: 'retail', buyer: 'COO / HR of chains with large store teams', problem: 'Staff don’t push member sign-ups or upsell; rewards are manual', reuse: ['HappyWork points & coins', 'Growth Cloud member records', 'Gamification & Loyalty'], build: 'Link staff coins to member sign-ups (integration to confirm)', next: 'HappyWork Core / Pro rollout' },
+  { id: 'r3', name: 'Trade Partner Growth Loop', sector: 'fmcg', buyer: 'CMO / trade marketing at FMCG brands and distributors', problem: 'Trade spend and retail media without sell-out proof', reuse: ['SaleSync trade tiers & AI shelf scan', 'Retail Media Growth (cost per traceable order)', 'AIEM Sense (competitor promotions)'], build: 'Sell-in to sell-out view per trade partner', next: 'SaleSync rollout + monthly report card' },
+  { id: 'r4', name: 'Branch Service-to-Sale', sector: 'bfsi', buyer: 'Heads of branch / service networks at banks and insurers', problem: 'Service calls never turn into sales; staff can’t follow up', reuse: ['AIEM Mali (voice & service)', 'AIEM Win (sales in chat)', 'Growth Cloud ChatHub', 'Compliance + PDPA skill'], build: 'Service-to-offer rules approved by compliance', next: 'AIEM Commerce package (Win + Mali)' },
+  { id: 'r5', name: 'Event-to-Pipeline', sector: 'b2b', buyer: 'B2B and property marketing heads running events and showrooms', problem: 'Event leads lost in spreadsheets; no follow-up within 24h', reuse: ['Event service', 'AIEM Win + Mini-CRM', 'Kla (proposed outbound role)'], build: 'QR capture + same-day follow-up sequence', next: 'AIEM Solo (Win)' },
+  { id: 'r6', name: 'Frontline Hiring Engine', sector: 'retail', buyer: 'HR heads of chains with high staff turnover', problem: 'Store roles stay vacant; screening is slow and manual', reuse: ['HappyWork Pro (Happy Recruitment)', 'AIEM HR use case: screening & onboarding'], build: 'Screening flow for store roles', next: 'HappyWork Pro + AIEM Solo' },
+  { id: 'r7', name: 'Enterprise Sales Pack', sector: 'b2b', buyer: 'B2B companies selling to buying committees — Jenosize first', problem: 'Consultative selling is manual: research, outreach, proposals, deal checks', reuse: ['AIEM Panya (Second Brain)', 'AIEM Win for inbound', 'Mini-CRM / HubSpot / Salesforce MCP'], build: '5 proposed roles: Scout, Kla, Jai, Plan, Kom', next: 'New AIEM function pack' },
+  { id: 'r8', name: 'Public Programme Growth', sector: 'gov', buyer: 'Agencies running SME or export programmes', problem: 'Programme impact hard to show; TOR-driven buying', reuse: ['Growth X-Ray', 'Event service', 'Growth Cloud participant records'], build: 'Participant funnel + outcome dashboard', next: 'Multi-year programme contract' },
 ];
 const SECTOR_NAMES = { retail: 'Retail & F&B', fashion: 'Fashion & lifestyle', property: 'Property', bfsi: 'Banking & insurance', fmcg: 'FMCG', b2b: 'B2B services', gov: 'Government' };

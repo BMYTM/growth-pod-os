@@ -59,11 +59,11 @@ function podCapacity() {
 const PITCH = {
   r1: { en: 'a 12-week pilot that links store and online customers in one region, runs two journeys on LINE, and measures repeat-visit lift against holdout stores', th: 'โครงการนำร่อง 12 สัปดาห์ เชื่อมข้อมูลลูกค้าหน้าร้านและออนไลน์ในหนึ่งภูมิภาค ทำแคมเปญผ่าน LINE สองชุด และวัดผลการกลับมาซื้อซ้ำเทียบกับสาขาควบคุม', short: 'การวัดผลการกลับมาซื้อซ้ำ' },
   r2: { en: 'a staff programme that turns member sign-ups and upsells into a simple game, run through the people app your teams already use', th: 'โปรแกรมพนักงานที่เปลี่ยนการชวนสมัครสมาชิกและการขายเพิ่มให้เป็นเกมง่าย ๆ ผ่านแอปพนักงาน', short: 'โปรแกรมกระตุ้นยอดขายโดยพนักงานหน้าร้าน' },
-  r3: { en: 'an AI sales desk that answers and qualifies leads 24/7 on LINE and hands hot leads to your sales team the same day', th: 'ผู้ช่วยขาย AI ที่ตอบและคัดกรองลูกค้าผ่าน LINE ตลอด 24 ชั่วโมง และส่งต่อลูกค้าที่พร้อมซื้อให้ทีมขายภายในวันเดียวกัน', short: 'ผู้ช่วยขาย AI ตลอด 24 ชั่วโมง' },
-  r4: { en: 'a retail-media sprint that measures promo lift with retailer data and moves spend to what actually sells', th: 'โครงการวัดผลสื่อในร้านค้าปลีกด้วยข้อมูลยอดขายจริง และย้ายงบไปยังสิ่งที่ขายได้จริง', short: 'การวัดผลสื่อในร้านค้าปลีก' },
-  r5: { en: 'a chat-to-order concierge that turns LINE enquiries into orders with an AI assistant', th: 'ผู้ช่วยสั่งซื้อผ่านแชตที่เปลี่ยนคำถามใน LINE ให้เป็นคำสั่งซื้อด้วย AI', short: 'การสั่งซื้อผ่านแชต' },
-  r6: { en: 'an event-to-pipeline engine: QR lead capture at the booth and same-day follow-up journeys', th: 'ระบบเปลี่ยนรายชื่อจากงานอีเวนต์ให้เป็นโอกาสขาย เก็บข้อมูลด้วย QR และติดตามผลภายในวันเดียวกัน', short: 'การติดตามลูกค้าจากงานอีเวนต์' },
-  r7: { en: 'a frontline hiring engine that screens store applicants with AI and fills roles faster', th: 'ระบบสรรหาพนักงานหน้าร้านที่ใช้ AI คัดกรองผู้สมัครและบรรจุตำแหน่งได้เร็วขึ้น', short: 'การสรรหาพนักงานหน้าร้าน' },
+  r3: { en: 'a trade-partner growth loop that links field orders, shelf checks and retail media to traceable sell-out', th: 'โครงการเชื่อมคำสั่งซื้อจากทีมขายภาคสนาม การตรวจชั้นวาง และสื่อในร้านค้า เข้ากับยอดขายจริงที่ตรวจสอบได้', short: 'การวัดผลยอดขายผ่านคู่ค้า' },
+  r4: { en: 'a service-to-sale programme where AI handles routine calls and chats and turns the right ones into offers, within your compliance rules', th: 'โครงการที่ให้ AI ดูแลสายและแชตบริการทั่วไป และเปลี่ยนจังหวะที่เหมาะสมให้เป็นการเสนอขาย ภายใต้กฎการกำกับของบริษัท', short: 'การเปลี่ยนงานบริการเป็นยอดขาย' },
+  r5: { en: 'an event-to-pipeline engine: QR lead capture at the booth and same-day follow-up', th: 'ระบบเปลี่ยนรายชื่อจากงานอีเวนต์ให้เป็นโอกาสขาย เก็บข้อมูลด้วย QR และติดตามผลภายในวันเดียวกัน', short: 'การติดตามลูกค้าจากงานอีเวนต์' },
+  r6: { en: 'a frontline hiring engine that screens store applicants with AI and fills roles faster', th: 'ระบบสรรหาพนักงานหน้าร้านที่ใช้ AI คัดกรองผู้สมัครและบรรจุตำแหน่งได้เร็วขึ้น', short: 'การสรรหาพนักงานหน้าร้าน' },
+  r7: { en: 'an enterprise sales pack: AI employees that research accounts, write outreach, prepare discovery, draft proposals and check deal economics', th: 'ชุดพนักงาน AI สำหรับการขายองค์กร ช่วยค้นข้อมูลลูกค้า เขียนข้อความติดต่อ เตรียมการประชุม ร่างข้อเสนอ และตรวจความคุ้มค่าของดีล', short: 'ชุดพนักงาน AI สำหรับการขายองค์กร' },
   r8: { en: 'a programme growth kit: a participant funnel and an outcome dashboard your board can trust', th: 'ชุดเครื่องมือวัดผลโครงการ ติดตามผู้เข้าร่วมตั้งแต่ต้นจนจบ พร้อมแดชบอร์ดผลลัพธ์', short: 'การวัดผลโครงการ' },
 };
 const OPEN = {
@@ -76,11 +76,11 @@ const QBANK = {
   CTO: ['What customer data can leave POS, how often, and under which consent?', 'What must be true for you to approve data access within 4 weeks?'],
   CFO: ['What payback period would make this an easy yes?', 'Which budget line would fund a pilot?'],
 };
-function personaFor(r) { return { r1: 'CMO', r2: 'COO', r3: 'Head of Sales', r4: 'CMO', r5: 'CMO', r6: 'CMO', r7: 'HR', r8: 'CEO' }[r.id] || 'CEO'; }
+function personaFor(r) { return { r1: 'CMO', r2: 'COO', r3: 'CMO', r4: 'Head of Sales', r5: 'CMO', r6: 'HR', r7: 'CEO', r8: 'CEO' }[r.id] || 'CEO'; }
 
 const AGENTS = {
   prospecting: {
-    name: 'Prospecting Agent', hand: 'Extra hand for the 2 BD consultants (SDR work)', jd: 'Growth architecture: priority sectors, ICPs, account plans',
+    name: 'Scout · Account intelligence', hand: 'Extra hand for the 2 BD consultants (research)', hands: 'Feeds Sense’s market view; passes tier-A accounts to Kla', jd: 'Growth architecture: priority sectors, ICPs, account plans',
     form: () => `<p class="note">Sample accounts are fictional. Edit outlets, LINE OA, loyalty and trigger, then run.</p>` + table(['Account', 'Sector', 'Outlets', 'LINE OA', 'Loyalty', 'Recent trigger'], L.accounts.map((a, i) => [inp(`accounts.${i}.name`, 'text', 'class="md"'), inp(`accounts.${i}.sector`, 'sel:' + Object.entries(SECTOR_NAMES).map(([k, v]) => k + '=' + v).join('|')), inp(`accounts.${i}.outlets`, 'num', 'class="sm"'), inp(`accounts.${i}.line`, 'bool'), inp(`accounts.${i}.loyalty`, 'bool'), inp(`accounts.${i}.trigger`, 'text')]), 'dense'),
     run() {
       const scored = L.accounts.map((a) => {
@@ -90,7 +90,7 @@ const AGENTS = {
         if (a.loyalty) { s += 1; why.push('loyalty data exists'); }
         if (a.trigger) { s += 2; why.push('trigger: ' + a.trigger); }
         if (a.sector === 'retail') s += 1;
-        const rid = a.sector === 'retail' ? (a.loyalty && a.outlets > 100 ? 'r2' : 'r1') : a.sector === 'property' || a.sector === 'bfsi' ? 'r3' : a.sector === 'fashion' ? 'r5' : a.sector === 'fmcg' ? 'r4' : 'r1';
+        const rid = a.sector === 'retail' || a.sector === 'fashion' ? (a.loyalty && a.outlets > 100 ? 'r2' : 'r1') : a.sector === 'bfsi' ? 'r4' : a.sector === 'property' ? 'r5' : a.sector === 'fmcg' ? 'r3' : a.sector === 'gov' ? 'r8' : 'r7';
         return { a, s, why, r: recipe(rid), tier: s >= 6 ? 'A' : s >= 4 ? 'B' : 'C' };
       }).sort((x, y) => y.s - x.s);
       const html = table(['Tier', 'Account', 'Score', 'Why', 'Lead offer', 'First contact'], scored.map((x) => [`<span class="tag ${x.tier === 'A' ? 'ok' : x.tier === 'B' ? '' : 'hyp'}">${x.tier}</span>`, esc(x.a.name), x.s.toFixed(1), esc(x.why.join('; ')), esc(x.r.name), personaFor(x.r)])) + `<p class="note">Rules: 50–300 outlets +3 (30–49: +1.5; over 300: +0.5) · LINE OA +2 · trigger +2 · loyalty +1 · retail focus +1. Tier A ≥ 6.</p>`;
@@ -99,7 +99,7 @@ const AGENTS = {
     },
   },
   outreach: {
-    name: 'Outreach Agent', hand: 'Extra hand for BD: writes the first-touch sequence', jd: 'Executive discovery starts with a credible first message to the buying committee',
+    name: 'Kla · Outbound SDR', hand: 'Extra hand for BD: first-touch sequence to the buying committee', hands: 'Replies go to Win (inbound chat) or a human BD; meetings to Jai', jd: 'Executive discovery starts with a credible first message to the buying committee',
     form: () => `<div class="form"><label>Account ${inp('out.account', accountOpts())}</label><label>Offer ${inp('out.recipe', recipeOpts())}</label><label>Persona ${inp('out.persona', 'sel:CEO|CMO|CTO|COO|Head of Sales|HR')}</label><label>Language ${inp('out.lang', 'sel:EN=English|TH=Thai')}</label></div>`,
     run() {
       const o = L.out; const r = recipe(o.recipe); const p = PITCH[r.id]; const th = o.lang === 'TH';
@@ -118,7 +118,7 @@ const AGENTS = {
     },
   },
   discovery: {
-    name: 'Discovery Prep Agent', hand: 'Extra hand for BD + Solution: 2 hours of prep in 1 click', jd: 'Personally lead critical discovery; map buying committees; diagnose business drivers',
+    name: 'Jai · Discovery copilot', hand: 'Extra hand for BD + Solution: meeting prep in 1 click', hands: 'Logs evidence to Mini-CRM / HubSpot; context stored in Panya', jd: 'Personally lead critical discovery; map buying committees; diagnose business drivers',
     form: () => `<div class="form"><label>Account ${inp('disc.account', accountOpts())}</label><label>Offer ${inp('disc.recipe', recipeOpts())}</label></div><div class="row">${['CEO', 'CMO', 'CTO', 'CFO'].map((w) => `<label class="chk">${inp('disc.who.' + w, 'bool')} ${w}</label>`).join('')}</div>`,
     run() {
       const d = L.disc; const r = recipe(d.recipe); const who = Object.keys(d.who).filter((k) => d.who[k]);
@@ -135,7 +135,7 @@ const AGENTS = {
     },
   },
   proposal: {
-    name: 'Proposal Agent', hand: 'Extra hand for the Solution consultant: halves proposal time', jd: 'Own solutioning; proposal tools; validate pricing, cost, margin, payment terms',
+    name: 'Plan · Proposal & SOW architect', hand: 'Extra hand for the Solution consultant: halves proposal time', hands: 'Builds from the module library in Panya; sends to Kom for checks', jd: 'Own solutioning; proposal tools; validate pricing, cost, margin, payment terms',
     form: () => `<div class="form"><label>Account ${inp('prop.account', accountOpts())}</label><label>Offer ${inp('prop.recipe', recipeOpts())}</label><label>Pain (from discovery) ${inp('prop.pain', 'text')}</label><label>Budget range ${inp('prop.budget', 'text')}</label><label>Timeline ${inp('prop.timeline', 'text')}</label><label>Deal structure ${inp('prop.structure', 'sel:' + L.structures.map((s, i) => i + '=' + s.name).join('|'), 'data-num')}</label></div><div class="row"><label class="chk">${inp('prop.baseline', 'bool')} Baseline number confirmed</label><label class="chk">${inp('prop.data', 'bool')} Data access agreed</label></div>`,
     run() {
       const p = L.prop; const r = recipe(p.recipe); const s = L.structures[+p.structure] || L.structures[1]; const e = Engine.economics(s);
@@ -154,21 +154,29 @@ const AGENTS = {
       return { html, text, summary: ok ? 'Ready for review' : gaps.length + ' gaps / checks to fix' };
     },
   },
-  crm: {
-    name: 'Follow-up & CRM Agent', hand: 'Extra hand for BD + Head: keeps the pipeline honest', jd: 'Growth operating system: CRM hygiene, stage evidence, forecasting; disqualify rather than inflate',
-    form: () => table(['Deal', 'Stage', 'Days since contact', 'Next step', 'Value (THB)'], L.crmDeals.map((d, i) => [inp(`crmDeals.${i}.name`, 'text', 'class="md"'), inp(`crmDeals.${i}.stage`, 'sel:Discovery|Qualified|Proposal|Commit'), inp(`crmDeals.${i}.days`, 'num', 'class="sm"'), inp(`crmDeals.${i}.next`, 'text'), inp(`crmDeals.${i}.value`, 'num', 'class="md"')]), 'dense'),
+  dealdesk: {
+    name: 'Kom · Deal desk & forecast', hand: 'Extra hand for Finance + Head: margin, cash, delivery hours, honest forecast', hands: 'Routes approvals to a phone via LINE through Panya; Win keeps doing follow-ups', jd: 'Validate pricing, cost, margin, partner economics and payment terms; disqualify rather than inflate',
+    form: () => `<div class="form"><label>Delivery hours available / week ${inp('delivery.hoursPerWeek')}</label><label>Setup hours per AIEM agent ${inp('delivery.setupPerAgent')}</label><label>Setup weeks ${inp('delivery.setupWeeks')}</label></div>` + table(['Deal', 'Stage', 'Days since contact', 'Next step', 'Value (THB)', 'AIEM agents'], L.crmDeals.map((d, i) => [inp(`crmDeals.${i}.name`, 'text', 'class="md"'), inp(`crmDeals.${i}.stage`, 'sel:Discovery|Qualified|Proposal|Commit'), inp(`crmDeals.${i}.days`, 'num', 'class="sm"'), inp(`crmDeals.${i}.next`, 'text'), inp(`crmDeals.${i}.value`, 'num', 'class="md"'), inp(`crmDeals.${i}.agents`, 'num', 'class="sm"')]), 'dense'),
     run() {
+      const dv = L.delivery; const perAgentWk = dv.setupWeeks > 0 ? dv.setupPerAgent / dv.setupWeeks : 0;
       const acts = L.crmDeals.map((d) => {
-        if (d.stage === 'Discovery' && d.days > 60) return [d.name, '<span class="tag bad">Disqualify</span>', 'No progress in ' + d.days + ' days. Log the reason and free the slot.'];
-        if (!d.next || d.days > 14) return [d.name, '<span class="tag hyp">Follow up today</span>', `<pre>Hi [Name], picking up our conversation on ${esc(d.name.toLowerCase())}. Could we book 20 minutes this week to agree the next step?</pre>`];
-        return [d.name, '<span class="tag ok">On track</span>', esc(d.next)];
+        if (d.stage === 'Discovery' && d.days > 60) return [esc(d.name), '<span class="tag bad">Disqualify</span>', 'No progress in ' + d.days + ' days — log the reason, free the slot.'];
+        if (!d.next || d.days > 14) return [esc(d.name), '<span class="tag hyp">Re-qualify</span>', 'No dated next step — keep out of the forecast until there is one. Win can send the reminder.'];
+        return [esc(d.name), '<span class="tag ok">Counts</span>', esc(d.next)];
       });
       const live = L.crmDeals.filter((d) => !(d.stage === 'Discovery' && d.days > 60));
-      const pipe = live.filter((d) => ['Qualified', 'Proposal', 'Commit'].includes(d.stage)).reduce((a, d) => a + (+d.value || 0), 0);
-      const commit = live.filter((d) => d.stage === 'Commit').reduce((a, d) => a + (+d.value || 0), 0);
-      const hyg = L.crmDeals.filter((d) => d.next && d.days <= 14).length / Math.max(1, L.crmDeals.length);
-      const html = table(['Deal', 'Action', 'Draft / note'], acts) + `<div class="kpis k2">${kpi('Unweighted', thb(pipe))}${kpi('Weighted (25%)', thb(pipe * B().winRate))}${kpi('Committed', thb(commit), '', commit ? '' : 'bad')}${kpi('CRM hygiene', pct(hyg, 0), 'next step + contact ≤ 14 days', hyg >= 0.8 ? 'ok' : 'warn')}</div>`;
-      return { html, text: acts.map((a) => a[0] + ': ' + a[1].replace(/<[^>]+>/g, '')).join('\n'), summary: acts.filter((a) => /Follow|Disqualify/.test(a[1])).length + ' actions' };
+      const counted = live.filter((d) => d.next && d.days <= 14);
+      const pipe = counted.filter((d) => ['Qualified', 'Proposal', 'Commit'].includes(d.stage)).reduce((a, d) => a + (+d.value || 0), 0);
+      const commit = counted.filter((d) => d.stage === 'Commit').reduce((a, d) => a + (+d.value || 0), 0);
+      const late = live.filter((d) => ['Qualified', 'Proposal', 'Commit'].includes(d.stage));
+      const hoursWk = late.reduce((a, d) => a + (+d.agents || 0) * perAgentWk, 0);
+      const load = dv.hoursPerWeek > 0 ? hoursWk / dv.hoursPerWeek : 0;
+      const ec = L.structures.map((x) => { const e = Engine.economics(x); return [esc(x.name), pct(e.contributionPct) + ' ' + badge(e.passGuard), thb(e.netPreAcc), e.passGuard && e.netPreAcc >= 0 ? badge(true, 'Approve') : badge(false, '', 'Escalate to CEO/CCO + Finance')]; });
+      const html = '<p><b>1 · Deal economics</b></p>' + table(['Structure', 'Contribution', 'Cash before acceptance', 'Decision'], ec)
+        + '<p><b>2 · Pipeline honesty</b></p>' + table(['Deal', 'Action', 'Note'], acts)
+        + `<div class="kpis k2">${kpi('Unweighted (counted deals)', thb(pipe))}${kpi('Weighted (25%)', thb(pipe * B().winRate))}${kpi('Committed', thb(commit), '', commit ? '' : 'bad')}${kpi('Delivery load if qualified deals sign', pct(load, 0), n1(hoursWk) + ' of ' + dv.hoursPerWeek + ' hrs/week', load > 1 ? 'bad' : load > 0.8 ? 'warn' : 'ok')}</div>`
+        + (load > 1 ? '<ul class="flags"><li>Delivery cannot absorb these setups at once — stagger start dates before promising go-live.</li></ul>' : '<p class="note">Delivery hours: an AIEM agent setup is 371 expert hours over 8 weeks (aiem.jenosize.ai/pricing). Available hours are an assumption — replace with the real team figure.</p>');
+      return { html, text: acts.map((a) => a[0] + ': ' + a[1].replace(/<[^>]+>/g, '')).join('\n') + '\nDelivery load ' + pct(load, 0), summary: 'Delivery load ' + pct(load, 0) + '; ' + acts.filter((a) => /Disqualify|Re-qualify/.test(a[1])).length + ' deals to fix' };
     },
   },
 };
@@ -198,7 +206,7 @@ V.start = () => { const e = Engine.economics(L.structures[0]); const c = capFor(
   <p class="lead">A small working tool for a solution-consulting pod: check a deal, track the funnel against capacity, and add BD agents as extra hands — so a 3.5-person pod can do more.</p></div>
   <div class="startbox"><div><b>New here?</b> The tour walks you through the assignment in 8 steps: what is asked, where to look, and the answer. About 5 minutes.</div><button data-act="tour" class="run big">Start the tour →</button></div>
   <div class="kpis">${kpi('Pilot as offered', pct(e.contributionPct), 'below the 35% rule', 'bad')}${kpi('Our cash at risk', thb(-e.netPreAcc), 'before the client accepts', 'bad')}${kpi('Realistic 6-month bookings', thb(c.bookings), 'target is ' + thb(B().target), 'warn')}${kpi('With the agent pod', thb(pc.after), pc.propsAfter + ' proposals a week (assumption)', 'ok')}</div>
-  ${card('What is inside', table(['Page', 'What it does'], [['Deal check', 'Tests the pilot and alternatives: margin, cash, and the discount request — in plain words.'], ['Funnel & tracking', 'Works back from the target to weekly activity, then tracks each week against that plan.'], ['Agent pod', '5 working BD agents (prospecting, outreach, discovery prep, proposal, follow-up) and the capacity they add.'], ['Reusable solutions', '8 offers built from products Jenosize already has.'], ['Answer sheet', 'Every assignment requirement in one line, live.'], ['Checks', 'Proof the numbers are right.']]))}
+  ${card('What is inside', table(['Page', 'What it does'], [['Deal check', 'Tests the pilot and alternatives: margin, cash, and the discount request — in plain words.'], ['Funnel & tracking', 'Works back from the target to weekly activity, then tracks each week against that plan.'], ['Agent pod', 'An Enterprise Sales Pack of 5 working roles (Scout, Kla, Jai, Plan, Kom) proposed for AIEM, and the capacity they add.'], ['Reusable solutions', '8 offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync…), each ending in a recurring product.'], ['Answer sheet', 'Every assignment requirement in one line, live.'], ['Checks', 'Proof the numbers are right.']]))}
   <div class="grid2">${card('How to use', '<ul><li>Fields with a blue border are inputs; everything else updates by itself.</li><li>Data stays in your browser only. Nothing is sent anywhere unless you switch on Live AI with your own key.</li><li>Version 1.0 · Owner: Head of Solution Consulting · Deputy: Solution consultant · reviewed monthly from win/loss reasons.</li></ul>')}
   ${card('Disclosure', '<ul><li>Assignment numbers are the brief’s fictional inputs. Sample accounts are invented.</li><li>Jenosize product names come from jenosize.com (read 30 Nov 2026); capabilities not stated there are marked “to confirm”.</li><li>Agents use built-in templates and rules by default. Claude (Anthropic) helped write the code; every number is re-checked on the Checks page.</li></ul>')}</div>`; };
 
@@ -234,33 +242,33 @@ V.funnel = () => {
 
 V.agents = () => {
   const pc = podCapacity();
-  return `<h2>Agent pod — extra hands for a 3.5-person team</h2>
-  <p class="sub">The pod is 2 BD, 1 Solution consultant and 0.5 Marketing. Each agent takes over the desk work in one BD role, so people spend their time with clients. Agents use built-in playbooks and rules; switch on Live AI below to have Claude polish a draft.</p>
+  return `<h2>Agent pod — an Enterprise Sales Pack for a 3.5-person team</h2>
+  <p class="sub">The pod is 2 BD, 1 Solution consultant and 0.5 Marketing. AIEM already sells to consumers in chat (Win, with a Mini-CRM and follow-ups). These five roles cover what it does not yet do — consultative B2B selling — proposed as an <b>Enterprise Sales Pack</b> on AIEM’s Panya. <b>Sell AIEM with AIEM:</b> Jenosize’s own pod runs it first and becomes case study #1. Here the roles run on built-in playbooks; switch on Live AI to have Claude polish a draft.</p>
   <div class="kpis">${kpi('Hours a week returned', n1(pc.saved), 'estimate — edit below', 'warn')}${kpi('Pod works like', n1(3.5 + pc.fte) + ' people', '3.5 + ' + n1(pc.fte) + ' from agents')}${kpi('Proposals a week', '1 → ' + pc.propsAfter, 'the bottleneck', 'ok')}${kpi('Realistic bookings', thb(pc.before) + ' → ' + thb(pc.after), '120-day cycle', 'ok')}</div>
   ${card('Capacity assumptions (to prove in the first 60 days)', table(['Task', 'Role', 'Hours / week today', 'Share agent removes', 'Hours saved'], pc.rows.map((r) => [esc(r.label), r.role, inp(`hours.${r.k}.base`, 'num', 'class="sm"'), inp(`hours.${r.k}.cut`, 'pct'), n1(r.saved)])) + '<p class="note">These are assumptions, not results. The day-60 milestone is to measure them on real deals.</p>')}
-  <div class="agents">${Object.entries(AGENTS).map(([k, a]) => { const o = L.agentOut[k]; return `<section class="card agent"><div class="ah"><h3>${a.name}</h3><button data-act="agent:${k}" class="run">Run</button></div><p class="role">${a.hand}</p><p class="jd">JD: ${a.jd}</p><details ${o ? '' : 'open'}><summary>Inputs</summary>${a.form()}</details>${o ? `<div class="aout">${o.html}${AIKEY ? `<button data-act="ai:${k}">✦ Improve with Live AI</button>` : ''}${o.ai ? (o.ai.status === 'done' ? `<div class="doc ai"><b>AI draft — check before use</b>${o.ai.added.length ? `<p class="flags">New numbers not in the template: ${o.ai.added.map(esc).join(', ')} — verify or remove.</p>` : '<p class="note">Check passed: no new numbers added.</p>'}<pre>${esc(o.ai.text)}</pre></div>` : `<p class="note">${esc(o.ai.status)}</p>`) : ''}</div>` : ''}</section>`; }).join('')}</div>
+  <div class="agents">${Object.entries(AGENTS).map(([k, a]) => { const o = L.agentOut[k]; return `<section class="card agent"><div class="ah"><h3>${a.name}</h3><button data-act="agent:${k}" class="run">Run</button></div><p class="role">${a.hand}</p><p class="jd">Hands to: ${a.hands}</p><p class="jd">JD: ${a.jd}</p><details ${o ? '' : 'open'}><summary>Inputs</summary>${a.form()}</details>${o ? `<div class="aout">${o.html}${AIKEY ? `<button data-act="ai:${k}">✦ Improve with Live AI</button>` : ''}${o.ai ? (o.ai.status === 'done' ? `<div class="doc ai"><b>AI draft — check before use</b>${o.ai.added.length ? `<p class="flags">New numbers not in the template: ${o.ai.added.map(esc).join(', ')} — verify or remove.</p>` : '<p class="note">Check passed: no new numbers added.</p>'}<pre>${esc(o.ai.text)}</pre></div>` : `<p class="note">${esc(o.ai.status)}</p>`) : ''}</div>` : ''}</section>`; }).join('')}</div>
   ${card('Live AI (optional, for demos)', `<p>Paste your own Claude API key to let agents polish their drafts with AI. The key stays in this browser tab’s memory only — it is never saved or sent anywhere except Anthropic. Every AI draft is shown next to the template and checked for new numbers.</p><div class="form"><label>Claude API key <input type="password" id="aikey" placeholder="sk-ant-…" value="${AIKEY ? '••••••••' : ''}"></label><label>Model ${inp('ai.model', 'text')}</label></div><button data-act="setkey" class="run">${AIKEY ? 'Key set — replace' : 'Use this key'}</button> ${AIKEY ? '<button data-act="clearkey">Remove key</button>' : ''}`)}`;
 };
 
 V.recipes = () => `<h2>Reusable solutions — new offers from products Jenosize already has</h2>
   <p class="sub">Each offer is mostly existing Jenosize products, with a thin layer of new work. That is what makes it repeatable rather than bespoke. Product names from <a href="https://www.jenosize.com/" target="_blank" rel="noopener">jenosize.com</a>; capabilities not stated there are marked “to confirm”.</p>
-  ${table(['Offer', 'Buyer', 'Problem it solves', 'Built from (existing)', 'New work only'], RECIPES.map((r) => [`<b>${esc(r.name)}</b>${r.anchor ? ' <span class="tag ok">Assignment anchor</span>' : ''}`, esc(r.buyer), esc(r.problem), r.reuse.map((x) => `<span class="chip">${esc(x)}</span>`).join(' '), esc(r.build)]))}
+  ${table(['Offer', 'Buyer', 'Problem it solves', 'Built from (existing)', 'New work only', 'Recurring next step'], RECIPES.map((r) => [`<b>${esc(r.name)}</b>${r.anchor ? ' <span class="tag ok">Assignment anchor</span>' : ''}`, esc(r.buyer), esc(r.problem), r.reuse.map((x) => `<span class="chip">${esc(x)}</span>`).join(' '), esc(r.build), esc(r.next)]))}
   ${card('Reuse map — which product appears in how many offers', table(['Existing product / capability', 'Used in'], (() => { const m = {}; RECIPES.forEach((r) => r.reuse.forEach((p) => { m[p] = (m[p] || 0) + 1; })); return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([p, c]) => [esc(p), '<span class="bar" style="width:' + c * 28 + 'px"></span> ' + c + ' offers']); })()))}
-  ${plain('Eight new offers, but no new platform: Growth Cloud, LINE OA, AIEM, HappyWork, SaleSync and Loyalty do the heavy lifting. A new offer becomes a recipe — the same proposal agent, the same deal check, the same measurement template.')}`;
+  ${plain('Eight offers, no new platform: Growth Cloud, AIEM roles, HappyWork, SaleSync, Gamification and Retail Media Growth do the heavy lifting. Each offer starts with a Growth X-Ray or pilot, is measured with the same kit, and ends in a recurring product — so every win compounds instead of starting from zero.')}`;
 
 V.answers = () => { const e = Engine.economics(L.structures[0]), a = Engine.economics(L.structures[1]), b = Engine.economics(L.structures[2]), r = recon(), pc = podCapacity();
   const rows = [
     ['Part 1', 'ICP and entry offer', 'Thai retail & F&B chains, 50–300 outlets → 12-week Retail Repeat-Growth Pilot', 'Deck 2 · Reusable solutions'],
     ['Part 1', 'Discovery, outcome tree, phased solution', 'Measure first (Phase 0), 10 test vs 10 holdout stores, then decide scale; integrate, don’t buy or build', 'Deck 3–4 · Discovery Prep Agent'],
     ['Part 1', '30/60/90 GTM experiment', 'THB 300k: assets, CxO roundtable, partner event; scale if ≥40% of discoveries qualify + 1 paid Phase 0', 'Deck 5'],
-    ['Part 1', 'Why it repeats', RECIPES.length + ' offers built from existing products; same agents and deal check', 'Reusable solutions'],
+    ['Part 1', 'Why it repeats', RECIPES.length + ' offers built from existing Jenosize products; same measurement kit; pilot converts to the AIEM Data package (Nara + Panya)', 'Deck 2, 5 · Reusable solutions'],
     ['Part 2', 'Reconcile THB 12m', r.wins + ' wins → ' + r.qualNeeded + ' qualified; ' + thb(r.unweighted) + ' unweighted · ' + thb(r.weighted) + ' weighted · ' + thb(r.committed) + ' committed', 'Deck 6 · Funnel & tracking'],
     ['Part 2', 'What can really close', thb(capFor(120).bookings) + ' at 1 proposal/week; ' + thb(pc.after) + ' with the agent pod (assumption)', 'Deck 6 · Funnel · Agent pod'],
     ['Part 2', 'Pilot decision', 'Renegotiate: ' + pct(e.contributionPct) + ', ' + thb(e.netPreAcc) + ' cash. Alt A ' + pct(a.contributionPct) + ' / ' + thb(a.netPreAcc) + ' · Alt B ' + pct(b.contributionPct) + ' / ' + thb(b.netPreAcc), 'Deck 7 · Deal check'],
     ['Part 2', 'Discount + fixed 6-week go-live', 'Trade scope or timing, never margin and risk together', 'Deck 8 · Deal check'],
     ['Part 2', 'Weekly scorecard', 'Activity tracked weekly vs plan; bookings, revenue, gross profit and cash kept separate', 'Deck 8 · Funnel & tracking'],
     ['Part 3', 'Team rhythm, handover, rainmaker, partners', 'Mon pipeline · Wed proposals · 48h escalation · 7-field handover · one “sourced by” per deal', 'Deck 9'],
-    ['Part 3', 'Usable reusable asset', 'This Deal Desk: sample I/O, instructions, checks, owner, monthly learning', 'Whole tool · Checks'],
+    ['Part 3', 'Usable reusable asset', 'This Deal Desk + Enterprise Sales Pack (Scout, Kla, Jai, Plan, Kom): sample I/O, instructions, checks, owner, monthly learning', 'Whole tool · Checks'],
     ['Part 3', 'Past-work example', 'Sanitized own record, labelled', 'Deck 10'],
   ];
   return `<h2>Answer sheet — every requirement, one line</h2><p class="sub">Calculated live: change an input anywhere and the numbers here change too.</p>${table(['Part', 'Requirement', 'Answer', 'Where'], rows.map((x) => x.map(esc)))}`; };
@@ -285,8 +293,8 @@ const TOUR = [
   ['deal', 'Answer the discount request', '15% off and a fixed 6-week go-live before discovery.', () => 'Trade scope or timing, never margin and risk together.'],
   ['funnel', 'Reconcile the target', 'Reconcile THB 12m with the funnel and capacity; what can really close?', () => recon().qualNeeded + ' qualified deals needed, ' + B().qualified + ' in hand. Realistic: ' + thb(capFor(120).bookings) + '.'],
   ['funnel', 'Track the funnel weekly', 'Weekly scorecard; growth operating system.', () => 'Plan backwards to calls, then enter each week’s numbers. “Behind” goes to the top of Monday’s review.'],
-  ['agents', 'Add extra hands', 'A 3.5-person pod with limited delivery capacity.', () => { const pc = podCapacity(); return 'Five BD agents return ~' + n1(pc.saved) + ' hours a week; proposals 1 → ' + pc.propsAfter + ' a week; bookings ' + thb(pc.before) + ' → ' + thb(pc.after) + ' (assumption to prove by day 60). Press Run on any agent.'; }],
-  ['recipes', 'Reuse what exists', 'Why the offer is repeatable, not bespoke.', () => RECIPES.length + ' new offers built mostly from existing Jenosize products.'],
+  ['agents', 'Add extra hands', 'A 3.5-person pod with limited delivery capacity.', () => { const pc = podCapacity(); return 'Five proposed AIEM roles for B2B selling (Scout, Kla, Jai, Plan, Kom) return ~' + n1(pc.saved) + ' hours a week; proposals 1 → ' + pc.propsAfter + ' a week; bookings ' + thb(pc.before) + ' → ' + thb(pc.after) + ' (assumption to prove by day 60). Jenosize’s own pod runs them first — case study #1.'; }],
+  ['recipes', 'Reuse what exists', 'Why the offer is repeatable, not bespoke.', () => RECIPES.length + ' offers built from existing Jenosize products, each ending in a recurring product such as an AIEM package.'],
   ['answers', 'See every answer', 'All requirements, one line each.', () => 'Done. The Checks page proves every number.'],
 ];
 function tourBar() {
