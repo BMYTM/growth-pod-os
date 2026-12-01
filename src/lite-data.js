@@ -35,7 +35,7 @@ const LITE_SEED = () => ({
   disc: { account: 'Retail Group A', recipe: 'r1', who: { CEO: true, CMO: true, CTO: true, CFO: false } },
   prop: { account: 'Retail Group A', recipe: 'r1', pain: 'Repeat purchase flat; campaign ROI not provable (client view — baseline not yet measured)', baseline: false, data: false, budget: '2–3m', timeline: '12 weeks', structure: 1 },
   crmDeals: [
-    { name: 'Retail Group A pilot', stage: 'Proposal', days: 9, next: 'Review call 4 Dec', value: 2750000, agents: 0 },
+    { name: 'Retail Group A pilot', stage: 'Proposal', days: 9, next: 'Review call 4 Dec', value: 2900000, agents: 0 },
     { name: 'F&B Chain B – AIEM Data', stage: 'Qualified', days: 21, next: '', value: 3280000, agents: 2 },
     { name: 'Insurer H – AIEM Commerce', stage: 'Qualified', days: 48, next: '', value: 3280000, agents: 2 },
     { name: 'Bakery Chain D', stage: 'Discovery', days: 70, next: '', value: 2000000, agents: 1 },
@@ -46,7 +46,8 @@ const LITE_SEED = () => ({
   bridge: { propsA: 2, cycleC: 90, bundleQual: 4, bundleWin: 0.25, bundleValue: 2000000, actual: { cycle: '', bundles: 0 } },
   // ---------- Fast-track pair: Prom (data readiness) and Tor (readout & expansion) ----------
   ready: { account: 'Retail Group A', cols: 'member_id, phone, store_id, txn_date, receipt_no, net_amount, sku', months: 14, consent: false, lineIds: false, owner: true },
-  readout: { account: 'Retail Group A', tBefore: 0.22, tAfter: 0.265, hBefore: 0.22, hAfter: 0.23, minLift: 0.02, members: 1500, marginVisit: 180, stores: 70, roi: 2 },
+  readout: { account: 'Retail Group A', tBefore: 0.18, tAfter: 0.215, hBefore: 0.18, hAfter: 0.185, minLift: 0.015, members: 4000, marginVisit: 105, stores: 70, roi: 3 },
+  bcase: { stores: 80, members: 4000, basket: 350, margin: 0.3, lift: 0.03, pilotCost: 2900000, scaleCost: 3280000 },
   score: { sel: 1, signWeek: 10, lag: 4 }, // weekly scorecard demo: which deal structure, signed in which week, payment lag in weeks
   agentOut: {},
   weekly: { forecastCall: 4000000 },
@@ -55,7 +56,7 @@ const LITE_SEED = () => ({
 // ---------- Solution recipes: new offers built from Jenosize's existing products ----------
 // Product names from jenosize.com (read 30 Nov 2026). Capabilities beyond the site's own descriptions are marked "to confirm".
 const RECIPES = [
-  { id: 'r1', name: 'Retail Repeat-Growth Pilot', sector: 'retail', buyer: 'CEO / CMO of 50–300-outlet retail & F&B chains', problem: 'Repeat purchase flat; campaign ROI not provable', reuse: ['Growth X-Ray (retail edition)', 'Growth Cloud: CRM, ChatHub, Loyalty', 'AIEM Nara (loyalty & CRM)', 'Gamification & Loyalty'], build: 'Holdout-store measurement kit', next: 'AIEM Data package (Nara + Panya)', anchor: true },
+  { id: 'r1', name: 'Retail Growth Accelerator', sector: 'retail', buyer: 'CEO / CMO of 50–300-outlet retail & F&B chains', problem: 'Repeat purchase flat; campaign ROI not provable', reuse: ['Growth X-Ray (retail edition)', 'Growth Cloud: CRM, ChatHub, Loyalty', 'AIEM Nara (loyalty & CRM)', 'Gamification & Loyalty'], build: 'Holdout-store measurement kit', next: 'AIEM Data package (Nara + Panya)', anchor: true },
   { id: 'r2', name: 'Store Staff Sell-More', sector: 'retail', buyer: 'COO / HR of chains with large store teams', problem: 'Staff don’t push member sign-ups or upsell; rewards are manual', reuse: ['HappyWork points & coins', 'Growth Cloud member records', 'Gamification & Loyalty'], build: 'Link staff coins to member sign-ups (integration to confirm)', next: 'HappyWork Core / Pro rollout' },
   { id: 'r3', name: 'Trade Partner Growth Loop', sector: 'fmcg', buyer: 'CMO / trade marketing at FMCG brands and distributors', problem: 'Trade spend and retail media without sell-out proof', reuse: ['SaleSync trade tiers & AI shelf scan', 'Retail Media Growth (cost per traceable order)', 'AIEM Sense (competitor promotions)'], build: 'Sell-in to sell-out view per trade partner', next: 'SaleSync rollout + monthly report card' },
   { id: 'r4', name: 'Branch Service-to-Sale', sector: 'bfsi', buyer: 'Heads of branch / service networks at banks and insurers', problem: 'Service calls never turn into sales; staff can’t follow up', reuse: ['AIEM Mali (voice & service)', 'AIEM Win (sales in chat)', 'Growth Cloud ChatHub', 'Compliance + PDPA skill'], build: 'Service-to-offer rules approved by compliance', next: 'AIEM Commerce package (Win + Mali)' },

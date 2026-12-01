@@ -17,9 +17,10 @@ const SEED = () => ({
   // ---------- Deal structures ----------
   structures: [
     { id: 'offer', name: 'Client offer (as given)', price: 2400000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 0.2, pMile: 0, pAcc: 0.8, fundedPct: 0.6, guard: 0.35, note: 'Brief inputs.' },
-    { id: 'altA', name: 'Alt A: re-price + milestones', price: 2750000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.3, pMile: 0.3, pAcc: 0.4, fundedPct: 0.6, guard: 0.35, note: 'Same scope and cost. Price = minimum for 35% (2.727m) rounded up. Partner paid as client pays — needs partner agreement.' },
-    { id: 'altB', name: 'Alt B: same budget, less scope', price: 2400000, cost: 1320000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.3, pMile: 0.3, pAcc: 0.4, fundedPct: 0.6, guard: 0.35, note: 'Scope cut (e.g. 1 journey instead of 2). Cost of 1.32m must be re-estimated by Delivery before offering.' },
+    { id: 'altA', name: 'Alt A: open at 2.9m, 40/30/30', price: 2900000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3, fundedPct: 0.6, guard: 0.35, note: 'Same scope and cost. Open at 2.9m (38.3%, THB 95k cost headroom above 35%); walk-away floor 2.75m (35.5%) only after Delivery validates cost. 40% before kickoff, 30% at data sign-off, 30% at acceptance. Partner paid as client pays — needs partner agreement.' },
+    { id: 'altB', name: 'Alt B: same budget, less scope', price: 2400000, cost: 1250000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3, fundedPct: 0.6, guard: 0.35, note: 'Scope cut (1 journey instead of 2). Target cost 1.25m leaves THB 70k headroom under the 1.32m cap; Delivery must re-estimate before offering.' },
     { id: 'disc', name: 'Client ask: 15% discount', price: 2040000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 0.2, pMile: 0, pAcc: 0.8, fundedPct: 0.6, guard: 0.35, note: '2.4m x 85%. Same scope, same cost.' },
+    { id: 'diag', name: 'Growth Diagnostic (2 weeks)', price: 300000, cost: 150000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 1, pMile: 0, pAcc: 0, fundedPct: 1, guard: 0.35, note: 'Proposed entry offer for the exercise, not a confirmed Jenosize price. Paid in full before kickoff. Credited against the pilot if signed within 60 days; bookings counted once.' },
   ],
 
   // ---------- Jenosize public offerings (jenosize.com, read 30 Nov 2026) ----------
@@ -143,7 +144,7 @@ const SEED = () => ({
   ],
 
   // ---------- Handover ----------
-  handover: { deal: 'Retail Group A', fields: { 'Client goals & KPI': 'Repeat rate + incremental margin', 'Signed scope & exclusions': 'Phase 0–2; excludes 80-store rollout', 'Price & payment terms': '2.75m; 30/30/40' } },
+  handover: { deal: 'Retail Group A', fields: { 'Client goals & KPI': 'Repeat rate + incremental margin', 'Signed scope & exclusions': 'Phase 0–2; excludes 80-store rollout', 'Price & payment terms': '2.9m; 40/30/30' } },
 
   // ---------- Weekly scorecard ----------
   scorecard: [

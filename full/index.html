@@ -93,6 +93,8 @@ footer{font-size:12px;color:#6B7486;margin-top:24px}
 .startbox{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid #E8C3A3;border-radius:12px;padding:14px 18px;margin:0 0 16px;color:var(--ink)}button.big{font-size:15px;padding:10px 16px;white-space:nowrap;margin:0}
 @media (max-width:900px){.startbox{flex-direction:column;align-items:flex-start}}
 .tourbtn{display:block;width:calc(100% - 12px);margin:0 6px 6px;background:#F0A46C;color:#14213D;border-color:#F0A46C;font-weight:700}
+.chart .base{fill:#14213D}.chart .tline{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}
+p.big{font-size:34px;font-weight:700;margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -329,8 +331,9 @@ const Tests = (E) => {
     out.push({ group, name, got, want, pass });
   };
   const offer = { price: 2400000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 0.2, pMile: 0, pAcc: 0.8, fundedPct: 0.6, guard: 0.35 };
-  const altA = { ...offer, price: 2750000, partnerTiming: 'Pro-rata', pSign: 0.3, pMile: 0.3, pAcc: 0.4 };
-  const altB = { ...altA, price: 2400000, cost: 1320000 };
+  const altA = { ...offer, price: 2900000, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3 };
+  const altB = { ...altA, price: 2400000, cost: 1250000 };
+  const diag = { ...offer, price: 300000, cost: 150000, pSign: 1, pMile: 0, pAcc: 0, fundedPct: 1 };
   const disc = { ...offer, price: 2040000 };
   let e = E.economics(offer);
   t('Pilot as offered', 'Partner fee', e.partnerFee, 240000);
@@ -345,14 +348,20 @@ const Tests = (E) => {
   t('Pilot as offered', 'Timeline low point = exposure', tl.lowPoint, -660000, 1);
   t('Pilot as offered', 'Timeline ends at contribution', tl.end, 660000, 1);
   e = E.economics(altA);
-  t('Alt A', 'Contribution %', e.contributionPct, 0.3545, 0.0001);
+  t('Alt A', 'Contribution %', e.contributionPct, 0.3828, 0.0001);
+  t('Alt A', 'Cost headroom above 35%', e.maxCost - 1500000, 95000);
+  t('Alt A', 'Floor 2.75m still passes', E.economics({ ...altA, price: 2750000 }).passGuard, true);
   t('Alt A', 'Passes guardrail', e.passGuard, true);
-  t('Alt A', 'Net cash before acceptance', e.netPreAcc, 585000);
-  t('Alt A', 'Partner at signing fallback', E.economics({ ...altA, partnerTiming: 'Signing' }).netPreAcc, 475000);
+  t('Alt A', 'Net cash before acceptance', e.netPreAcc, 927000);
+  t('Alt A', 'Partner at signing fallback', E.economics({ ...altA, partnerTiming: 'Signing' }).netPreAcc, 840000);
+  t('Alt A', 'Worst case: full fee at signing, all cost spent, 70% collected', 2900000 * 0.7 - 290000 - 1500000, 240000);
   t('Alt A', 'Timeline never negative', E.cashTimeline(altA).lowPoint >= 0, true);
   e = E.economics(altB);
-  t('Alt B', 'Contribution %', e.contributionPct, 0.35, 1e-6);
-  t('Alt B', 'Net cash before acceptance', e.netPreAcc, 504000);
+  t('Alt B', 'Contribution %', e.contributionPct, 0.3792, 0.0001);
+  t('Alt B', 'Net cash before acceptance', e.netPreAcc, 762000);
+  e = E.economics(diag);
+  t('Diagnostic', 'Contribution %', e.contributionPct, 0.40, 1e-6);
+  t('Diagnostic', 'Net cash before acceptance', e.netPreAcc, 120000);
   e = E.economics(disc);
   t('15% discount', 'Contribution %', e.contributionPct, 0.1647, 0.0001);
   t('15% discount', 'Net cash before acceptance', e.netPreAcc, -696000);
@@ -416,9 +425,10 @@ const SEED = () => ({
   // ---------- Deal structures ----------
   structures: [
     { id: 'offer', name: 'Client offer (as given)', price: 2400000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 0.2, pMile: 0, pAcc: 0.8, fundedPct: 0.6, guard: 0.35, note: 'Brief inputs.' },
-    { id: 'altA', name: 'Alt A: re-price + milestones', price: 2750000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.3, pMile: 0.3, pAcc: 0.4, fundedPct: 0.6, guard: 0.35, note: 'Same scope and cost. Price = minimum for 35% (2.727m) rounded up. Partner paid as client pays — needs partner agreement.' },
-    { id: 'altB', name: 'Alt B: same budget, less scope', price: 2400000, cost: 1320000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.3, pMile: 0.3, pAcc: 0.4, fundedPct: 0.6, guard: 0.35, note: 'Scope cut (e.g. 1 journey instead of 2). Cost of 1.32m must be re-estimated by Delivery before offering.' },
+    { id: 'altA', name: 'Alt A: open at 2.9m, 40/30/30', price: 2900000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3, fundedPct: 0.6, guard: 0.35, note: 'Same scope and cost. Open at 2.9m (38.3%, THB 95k cost headroom above 35%); walk-away floor 2.75m (35.5%) only after Delivery validates cost. 40% before kickoff, 30% at data sign-off, 30% at acceptance. Partner paid as client pays — needs partner agreement.' },
+    { id: 'altB', name: 'Alt B: same budget, less scope', price: 2400000, cost: 1250000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3, fundedPct: 0.6, guard: 0.35, note: 'Scope cut (1 journey instead of 2). Target cost 1.25m leaves THB 70k headroom under the 1.32m cap; Delivery must re-estimate before offering.' },
     { id: 'disc', name: 'Client ask: 15% discount', price: 2040000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 0.2, pMile: 0, pAcc: 0.8, fundedPct: 0.6, guard: 0.35, note: '2.4m x 85%. Same scope, same cost.' },
+    { id: 'diag', name: 'Growth Diagnostic (2 weeks)', price: 300000, cost: 150000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 1, pMile: 0, pAcc: 0, fundedPct: 1, guard: 0.35, note: 'Proposed entry offer for the exercise, not a confirmed Jenosize price. Paid in full before kickoff. Credited against the pilot if signed within 60 days; bookings counted once.' },
   ],
 
   // ---------- Jenosize public offerings (jenosize.com, read 30 Nov 2026) ----------
@@ -542,7 +552,7 @@ const SEED = () => ({
   ],
 
   // ---------- Handover ----------
-  handover: { deal: 'Retail Group A', fields: { 'Client goals & KPI': 'Repeat rate + incremental margin', 'Signed scope & exclusions': 'Phase 0–2; excludes 80-store rollout', 'Price & payment terms': '2.75m; 30/30/40' } },
+  handover: { deal: 'Retail Group A', fields: { 'Client goals & KPI': 'Repeat rate + incremental margin', 'Signed scope & exclusions': 'Phase 0–2; excludes 80-store rollout', 'Price & payment terms': '2.9m; 40/30/30' } },
 
   // ---------- Weekly scorecard ----------
   scorecard: [
@@ -867,7 +877,7 @@ VIEWS.economics = () => {
     ['Contribution', ...all.map(([, r]) => `<b>${thb(r.contribution)} · ${pct(r.contributionPct)}</b>`)], ['Guardrail', ...all.map(([, r]) => badge(r.passGuard))],
     ['Payments sign / milestone / accept', ...all.map(([x]) => [x.pSign, x.pMile, x.pAcc].map((v) => Math.round(v * 100)).join(' / '))], ['Partner paid', ...all.map(([x]) => x.partnerTiming)],
     ['Net cash before acceptance', ...all.map(([, r]) => `<b class="${r.netPreAcc < 0 ? 'neg-t' : 'pos-t'}">${thb(r.netPreAcc)}</b>`)]]))}
-  <div class="grid2">${card('Decision: RENEGOTIATE', `<ul><li><b>Lead with Alt A:</b> same scope, ${thb(S.structures[1].price)}, 30/30/40, partner paid as cash arrives. Trade-off: client pays more, but pays by milestone. If the partner insists on payment at signing, net cash is still ${thb(Engine.economics({ ...S.structures[1], partnerTiming: 'Signing' }).netPreAcc)}.</li><li><b>Fallback Alt B:</b> budget stays ${thb(S.structures[2].price)}; scope shrinks. Cost must be re-estimated by Delivery — never assumed.</li><li><b>Decline</b> only if the client refuses both and insists on 20/80 with our cash at risk.</li></ul>`)}
+  <div class="grid2">${card('Decision: RENEGOTIATE', `<ul><li><b>Lead with Alt A:</b> same scope, ${thb(S.structures[1].price)}, 40/30/30, partner paid as cash arrives. Trade-off: client pays more, but pays by milestone. If the partner insists on payment at signing, net cash is still ${thb(Engine.economics({ ...S.structures[1], partnerTiming: 'Signing' }).netPreAcc)}.</li><li><b>Fallback Alt B:</b> budget stays ${thb(S.structures[2].price)}; scope shrinks. Cost must be re-estimated by Delivery — never assumed.</li><li><b>Decline</b> only if the client refuses both and insists on 20/80 with our cash at risk.</li></ul>`)}
   ${card('Client asks: 15% off + fixed 6-week go-live before discovery', `<ul><li><b>Decision owner:</b> Head of Solution proposes; CEO/CCO + Finance approve anything under ${pct(B().guard, 0)}; Tech lead signs the date and cost cap.</li><li><b>Evidence needed:</b> POS sample file, written delivery re-estimate, the client's reason for the date.</li><li><b>Option 1 (recommend):</b> 6 weeks on a starter scope at 2.4m (batch file, 1 journey, cost ≤ ${thb(Engine.economics(S.structures[0]).maxCost)}).</li><li><b>Option 2:</b> 2.04m only if cost ≤ ${thb(Engine.economics(S.structures[3]).maxCost)}; date fixed after a 2-week data check.</li><li><b>Option 3:</b> paid Phase 0 first (Alt A); date fixed at its exit.</li></ul>
     <blockquote>“We’ll hit 6 weeks on a starter scope at 2.4m — or fix a full-scope date after a 2-week data check. Fixing it blind means one of us pays for the guess.”</blockquote>`)}</div>`;
 };
