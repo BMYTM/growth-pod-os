@@ -47,7 +47,7 @@ const LITE_SEED = () => ({
   // ---------- Fast-track pair: Prom (data readiness) and Tor (readout & expansion) ----------
   ready: { account: 'Retail Group A', cols: 'member_id, phone, store_id, txn_date, receipt_no, net_amount, sku', months: 14, consent: false, lineIds: false, owner: true },
   readout: { account: 'Retail Group A', tBefore: 0.18, tAfter: 0.215, hBefore: 0.18, hAfter: 0.185, minLift: 0.015, members: 4000, marginVisit: 105, stores: 70, roi: 3 },
-  bcase: { stores: 80, members: 4000, basket: 350, margin: 0.3, lift: 0.03, pilotCost: 2900000, scaleCost: 3280000 },
+  bcase: { stores: 80, members: 4000, basket: 350, margin: 0.3, lift: 0.03, pilotCost: 2900000, scaleCost: 3280000, liveMonths: 9 },
   score: { sel: 1, signWeek: 10, lag: 4 }, // weekly scorecard demo: which deal structure, signed in which week, payment lag in weeks
   agentOut: {},
   weekly: { forecastCall: 4000000 },
