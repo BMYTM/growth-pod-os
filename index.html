@@ -89,6 +89,8 @@ footer{font-size:12px;color:#6B7486;margin-top:24px}
 .startbox{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid #E8C3A3;border-radius:12px;padding:14px 18px;margin:0 0 16px;color:var(--ink)}button.big{font-size:15px;padding:10px 16px;white-space:nowrap;margin:0}
 @media (max-width:900px){.startbox{flex-direction:column;align-items:flex-start}}
 .tourbtn{display:block;width:calc(100% - 12px);margin:0 6px 6px;background:#F0A46C;color:#14213D;border-color:#F0A46C;font-weight:700}
+.chart .base{fill:#14213D}.chart .tline{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}
+p.big{font-size:34px;font-weight:700;margin:4px 0 8px}
 
 pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:6px 0 0;color:var(--ink)}
 .doc{margin-bottom:10px}.doc .subj{font-weight:600;margin:4px 0 0;color:var(--ink)}.doc.ai{border-color:#9DB4E8;background:#F4F7FF}
@@ -572,6 +574,8 @@ const LITE_SEED = () => ({
     discovery: { label: 'Discovery meeting prep', role: 'BD + Solution', base: 4, cut: 0.5 },
     proposal: { label: 'Detailed proposal writing', role: 'Solution', base: 12, cut: 0.5 },
     dealdesk: { label: 'Deal checks, approvals & forecast', role: 'Finance + Head', base: 4, cut: 0.6 },
+    ready: { label: 'Client data checks before Phase 0', role: 'Solution + Engineering', base: 6, cut: 0.5 },
+    readout: { label: 'Pilot readout & expansion case', role: 'PM + BD', base: 4, cut: 0.5 },
   },
   accounts: [ // fictional sample accounts — no real companies
     { name: 'Retail Group A', sector: 'retail', outlets: 80, line: true, loyalty: false, trigger: 'New CMO hired this year' },
@@ -594,6 +598,11 @@ const LITE_SEED = () => ({
     { name: 'Fashion Group E', stage: 'Discovery', days: 6, next: 'Send data checklist', value: 2000000, agents: 1 },
   ],
   delivery: { hoursPerWeek: 120, setupPerAgent: 371, setupWeeks: 8 },
+  // ---------- Path to 12m: levers (assumptions to prove by day 60) ----------
+  bridge: { propsA: 2, cycleC: 90, bundleQual: 4, bundleWin: 0.25, bundleValue: 2000000, actual: { cycle: '', bundles: 0 } },
+  // ---------- Fast-track pair: Prom (data readiness) and Tor (readout & expansion) ----------
+  ready: { account: 'Retail Group A', cols: 'member_id, phone, store_id, txn_date, receipt_no, net_amount, sku', months: 14, consent: false, lineIds: false, owner: true },
+  readout: { account: 'Retail Group A', tBefore: 0.22, tAfter: 0.265, hBefore: 0.22, hAfter: 0.23, minLift: 0.02, members: 1500, marginVisit: 180, stores: 70, roi: 2 },
   agentOut: {},
   weekly: { forecastCall: 4000000 },
 });
@@ -793,6 +802,50 @@ const AGENTS = {
       return { html, text: acts.map((a) => a[0] + ': ' + a[1].replace(/<[^>]+>/g, '')).join('\n') + '\nDelivery load ' + pct(load, 0), summary: 'Delivery load ' + pct(load, 0) + '; ' + acts.filter((a) => /Disqualify|Re-qualify/.test(a[1])).length + ' deals to fix' };
     },
   },
+  ready: {
+    name: 'Prom · Data readiness', hand: 'Extra hand for Solution + Engineering: client data checked on day 1, not week 3', hands: 'Ready data goes to Growth Cloud setup; gaps go to the CTO as a short ask list', jd: 'Dependencies and technical validation; integrate before build/buy — sign-off stays with the tech owner',
+    form: () => `<p class="note">Paste the column names from the client’s POS sample file (names only — never customer data).</p><div class="form"><label>Account ${inp('ready.account', accountOpts())}</label><label>Columns in the sample file ${inp('ready.cols', 'area')}</label><label>Months of history ${inp('ready.months')}</label></div><div class="row"><label class="chk">${inp('ready.consent', 'bool')} Marketing consent recorded</label><label class="chk">${inp('ready.lineIds', 'bool')} Opted-in LINE IDs available</label><label class="chk">${inp('ready.owner', 'bool')} Client named a data owner</label></div>`,
+    run() {
+      const d = L.ready; const cols = String(d.cols || '').toLowerCase();
+      const has = (re) => re.test(cols);
+      const checks = [
+        ['Customer key (member ID or phone)', has(/member|customer|cust|phone|mobile/), 'Ask for a member ID or phone column; without it we cannot link store and online visits.'],
+        ['Store / branch ID', has(/store|branch|outlet|shop/), 'Ask for store ID; holdout stores need it.'],
+        ['Transaction date', has(/date|time/), 'Ask for the transaction date.'],
+        ['Receipt or order number', has(/receipt|txn|order|bill|invoice/), 'Ask for a receipt number to count visits, not line items.'],
+        ['Amount', has(/amount|total|value|price|net/), 'Ask for net amount to measure margin per visit.'],
+        ['12+ months of history (baseline)', +d.months >= 12, 'Need 12 months for a fair baseline; ask for more history or extend Phase 0.'],
+        ['Marketing consent recorded (PDPA)', !!d.consent, 'Confirm the consent basis with the client’s DPO before any message is sent.'],
+        ['Opted-in LINE IDs for journeys', !!d.lineIds || has(/line/), 'Journeys can only reach opted-in LINE users; plan an opt-in drive in week 1.'],
+        ['Named data owner on the client side', !!d.owner, 'Ask the CTO to name a data owner; no owner, no start date.'],
+      ];
+      const ok = checks.filter((c) => c[1]).length; const miss = checks.filter((c) => !c[1]);
+      const weeks = miss.length === 0 ? 2 : miss.length <= 2 ? 3 : 4;
+      const pii = has(/phone|mobile|email|name/) ? '<li>Phone, email or name is in the file: hash it at source before extract, so personal data never leaves the client’s cloud.</li>' : '';
+      const html = table(['Check', 'Result'], checks.map(([n, p]) => [esc(n), badge(p, 'READY', 'GAP')]))
+        + `<div class="kpis k2">${kpi('Readiness', ok + ' / ' + checks.length, '', ok === checks.length ? 'ok' : ok >= 7 ? 'warn' : 'bad')}${kpi('Phase 0 length', weeks + ' weeks', weeks === 2 ? 'fast-track' : 'standard is 4', weeks === 2 ? 'ok' : 'warn')}</div>`
+        + (miss.length || pii ? `<p><b>Ask list for the CTO — send today:</b></p><ul class="flags">${miss.map((c) => `<li>${esc(c[2])}</li>`).join('')}${pii}</ul>` : '')
+        + `<div class="verdict ${weeks === 2 ? 'ok' : 'warn'}">${weeks === 2 ? 'Fast-track: Phase 0 in 2 weeks, journeys live by week 6' : 'Close the gaps first — each one costs about a week'}</div><p class="note">The tech lead still signs data quality and match feasibility. Prom only reads column names.</p>`;
+      return { html, text: d.account + ' readiness ' + ok + '/' + checks.length + '; Phase 0 ' + weeks + ' weeks\n' + miss.map((c) => '- ' + c[2]).join('\n'), summary: 'Readiness ' + ok + '/' + checks.length + ' · Phase 0 ' + weeks + ' weeks' };
+    },
+  },
+  readout: {
+    name: 'Tor · Readout & expansion', hand: 'Extra hand for PM + BD: readout and expansion case ready the day the pilot ends', hands: 'Lift goes to the client steering meeting; the expansion case goes to Plan and Kom', jd: 'KPI realization, post-go-live outcomes, expansion accountability',
+    form: () => `<p class="note">Fictional pilot results. Repeat rate = share of members who came back within 60 days.</p><div class="form"><label>Account ${inp('readout.account', accountOpts())}</label><label>Test stores — before ${inp('readout.tBefore', 'pct')}</label><label>Test stores — during ${inp('readout.tAfter', 'pct')}</label><label>Holdout — before ${inp('readout.hBefore', 'pct')}</label><label>Holdout — during ${inp('readout.hAfter', 'pct')}</label><label>Smallest lift agreed in Phase 0 ${inp('readout.minLift', 'pct')}</label><label>Active members per store ${inp('readout.members')}</label><label>Gross margin per visit (THB) ${inp('readout.marginVisit')}</label><label>Stores not yet covered ${inp('readout.stores')}</label><label>Client return on spend (×) ${inp('readout.roi')}</label></div>`,
+    run() {
+      const d = L.readout;
+      const lift = (d.tAfter - d.tBefore) - (d.hAfter - d.hBefore);
+      const perStore60 = lift * d.members * d.marginVisit; const perStoreYr = perStore60 * 6; const total = perStoreYr * d.stores;
+      const price = d.roi > 0 ? Math.round(total / d.roi / 50000) * 50000 : 0;
+      const verdict = lift >= d.minLift ? ['ok', 'Scale — propose the rollout'] : lift > 0 ? ['warn', 'Adjust — lift is real but below the agreed minimum; extend 4 weeks'] : ['bad', 'Stop — no lift versus holdout; close the pilot cleanly'];
+      const html = table(['', 'Before', 'During', 'Change'], [['Test stores', pct(d.tBefore), pct(d.tAfter), pct(d.tAfter - d.tBefore)], ['Holdout stores', pct(d.hBefore), pct(d.hAfter), pct(d.hAfter - d.hBefore)], ['<b>Lift caused by the pilot</b>', '', '', `<b>${n1(lift * 100)} pts</b>`]])
+        + `<div class="kpis k2">${kpi('Extra margin per store / year', thb(perStoreYr))}${kpi('If rolled out to ' + d.stores + ' stores', thb(total) + ' / year', 'client gain, before cost')}</div>`
+        + `<div class="verdict ${verdict[0]}">${verdict[1]}</div>`
+        + (lift >= d.minLift ? `<div class="doc"><h4>Expansion case — ${esc(d.account)}</h4><p>The pilot raised 60-day repeat visits by <b>${n1(lift * 100)} points</b> against holdout stores. Across ${d.stores} more stores that is about <b>${thb(total)}</b> of extra gross margin a year. A rollout priced at <b>${thb(price)}</b> returns ${d.roi}× for the client in year one. Next step: CEO decision within 3 weeks of readout.</p></div>` : '')
+        + '<p class="note">Lift = change in test stores minus change in holdout stores. Numbers are the client’s; Tor does the arithmetic and drafts the story. Plan writes the proposal and Kom checks the 35% rule.</p>';
+      return { html, text: d.account + ': lift ' + n1(lift * 100) + ' pts; rollout value ' + thb(total) + '/yr; suggested price ' + thb(price) + '; ' + verdict[1], summary: verdict[1].split(' —')[0] + ' · lift ' + n1(lift * 100) + ' pts · rollout ' + thb(price) };
+    },
+  },
 };
 
 async function improveWithAI(k) {
@@ -811,7 +864,7 @@ async function improveWithAI(k) {
 }
 
 // ================= PAGES =================
-const TABS = [['start', 'Start here'], ['deal', 'Deal check'], ['funnel', 'Funnel & tracking'], ['agents', 'Agent pod'], ['recipes', 'Reusable solutions'], ['answers', 'Answer sheet'], ['tests', 'Checks']];
+const TABS = [['start', 'Start here'], ['deal', 'Deal check'], ['path', 'Path to 12m'], ['funnel', 'Funnel & tracking'], ['agents', 'Agent pod'], ['recipes', 'Reusable solutions'], ['answers', 'Answer sheet'], ['tests', 'Checks']];
 const V = {};
 let cur = (location.hash || '#start').slice(1);
 
@@ -819,8 +872,8 @@ V.start = () => { const e = Engine.economics(L.structures[0]); const c = capFor(
   <div class="hero"><div class="eyebrow">Jenosize assignment · Usable artifact · Fictional inputs only</div><h1>Deal Desk</h1>
   <p class="lead">A small working tool for a solution-consulting pod: check a deal, track the funnel against capacity, and add BD agents as extra hands — so a 3.5-person pod can do more.</p></div>
   <div class="startbox"><div><b>New here?</b> The tour walks you through the assignment in 8 steps: what is asked, where to look, and the answer. About 5 minutes.</div><button data-act="tour" class="run big">Start the tour →</button></div>
-  <div class="kpis">${kpi('Pilot as offered', pct(e.contributionPct), 'below the 35% rule', 'bad')}${kpi('Our cash at risk', thb(-e.netPreAcc), 'before the client accepts', 'bad')}${kpi('Realistic 6-month bookings', thb(c.bookings), 'target is ' + thb(B().target), 'warn')}${kpi('With the agent pod', thb(pc.after), pc.propsAfter + ' proposals a week (assumption)', 'ok')}</div>
-  ${card('What is inside', table(['Page', 'What it does'], [['Deal check', 'Tests the pilot and alternatives: margin, cash, and the discount request — in plain words.'], ['Funnel & tracking', 'Works back from the target to weekly activity, then tracks each week against that plan.'], ['Agent pod', 'An Enterprise Sales Pack of 5 working roles (Scout, Kla, Jai, Plan, Kom) proposed for AIEM, and the capacity they add.'], ['Reusable solutions', '8 offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync…), each ending in a recurring product.'], ['Answer sheet', 'Every assignment requirement in one line, live.'], ['Checks', 'Proof the numbers are right.']]))}
+  <div class="kpis">${kpi('Pilot as offered', pct(e.contributionPct), 'below the 35% rule', 'bad')}${kpi('Our cash at risk', thb(-e.netPreAcc), 'before the client accepts', 'bad')}${kpi('Realistic 6-month bookings', thb(c.bookings), 'target is ' + thb(B().target), 'warn')}${kpi('Path to 12m', thb(bridge().total), 'agents + faster delivery + bundles', 'ok')}</div>
+  ${card('What is inside', table(['Page', 'What it does'], [['Deal check', 'Tests the pilot and alternatives: margin, cash, and the discount request — in plain words.'], ['Funnel & tracking', 'Works back from the target to weekly activity, then tracks each week against that plan.'], ['Path to 12m', 'What 12m requires, where capacity stops, and three levers that close the gap — with proof tracked by day 60.'], ['Agent pod', '7 working roles proposed for AIEM: the Enterprise Sales Pack (Scout, Kla, Jai, Plan, Kom) and the Fast-track pair (Prom, Tor).'], ['Reusable solutions', '8 offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync…), each ending in a recurring product.'], ['Answer sheet', 'Every assignment requirement in one line, live.'], ['Checks', 'Proof the numbers are right.']]))}
   <div class="grid2">${card('How to use', '<ul><li>Fields with a blue border are inputs; everything else updates by itself.</li><li>Data stays in your browser only. Nothing is sent anywhere unless you switch on Live AI with your own key.</li><li>Version 1.0 · Owner: Head of Solution Consulting · Deputy: Solution consultant · reviewed monthly from win/loss reasons.</li></ul>')}
   ${card('Disclosure', '<ul><li>Assignment numbers are the brief’s fictional inputs. Sample accounts are invented.</li><li>Jenosize product names come from jenosize.com (read 30 Nov 2026); capabilities not stated there are marked “to confirm”.</li><li>Agents use built-in templates and rules by default. Claude (Anthropic) helped write the code; every number is re-checked on the Checks page.</li></ul>')}</div>`; };
 
@@ -851,13 +904,45 @@ V.funnel = () => {
   <div class="grid2">${card('1 · Reality check', table(['', 'Value'], [['Wins needed (12m ÷ 2m)', r.wins], ['Qualified needed at 25%', r.qualNeeded + ' (have ' + B().qualified + ')'], ['Unweighted · weighted · committed', thb(r.unweighted) + ' · ' + thb(r.weighted) + ' · ' + thb(r.committed)]]) + table(['Sales cycle', '90 days', '120 days', '150 days'], [['Proposals that land in time', ...caps.map(([, c]) => c.slots)], ['Expected bookings', ...caps.map(([, c]) => `<b>${thb(c.bookings)}</b>`)]]))}
   ${card('2 · Plan backwards', `<div class="form"><label>Target (THB) ${inp('plan.target')}</label><label>Months ${inp('plan.months')}</label><label>Deal size ${inp('plan.dealSize')}</label><label>Cycle (days) ${inp('plan.cycleDays')}</label><label>Qualified → win ${inp('plan.rates.win', 'pct')}</label><label>Discovery → qualified ${inp('plan.rates.sqlToQual', 'pct')}</label><label>Meeting → discovery ${inp('plan.rates.mqlToSql', 'pct')}</label><label>Call → meeting ${inp('plan.rates.callToMql', 'pct')}</label></div><label class="chk">${inp('plan.useCredit', 'bool')} Count today’s funnel</label>` + (p.valid ? `<p><b>${p.deals}</b> wins ← <b>${p.qualified}</b> qualified ← <b>${p.sql}</b> discoveries ← <b>${p.mql}</b> meetings ← <b>${p.calls}</b> calls${L.plan.useCredit ? ' (new work after today’s funnel)' : ''}.</p>${p.warnings.length ? `<ul class="flags">${p.warnings.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : badge(true, 'Feasible')}` : `<ul class="flags">${p.errors.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`))}</div>
   ${card('3 · Track every week against the plan', table(['Week', ...keys.map((k) => k[1])], wk.map((w, i) => [inp(`weeks.${i}.w`, 'text', 'class="sm"'), ...keys.map(([k]) => inp(`weeks.${i}.${k}`, 'num', 'class="sm"'))]).concat([['<b>Total</b>', ...keys.map(([k]) => `<b>${cum(k)}</b>`)], ['<i>Plan to date</i>', ...keys.map(([k]) => per[k] ? n1(per[k] * n) : '—')], ['<b>Status</b>', ...keys.map(([k]) => status(k))]]), 'dense') + `<button data-act="addWeek">+ Add week</button>`)}
-  ${plain(`We need ${r.wins} signed deals, so ${r.qualNeeded} qualified deals; we have ${B().qualified}. With one detailed proposal a week and a ~4-month cycle, only about ${capFor(120).slots} proposals land in time, so the honest plan is <b>${thb(capFor(120).bookings)}</b>. Each Monday the team enters last week’s numbers here; anything “Behind” is the first agenda item.`)}`;
+  ${plain(`We need ${r.wins} signed deals, so ${r.qualNeeded} qualified deals; we have ${B().qualified}. With one detailed proposal a week and a ~4-month cycle, only about ${capFor(120).slots} proposals land in time, so today’s capacity gives <b>${thb(capFor(120).bookings)}</b> — the <a href="#path">Path to 12m</a> shows how we close the gap. Each Monday the team enters last week’s numbers here; anything “Behind” is the first agenda item.`)}`;
 };
+
+function bridge() {
+  const br = L.bridge; const r = recon(); const t = B().target;
+  const base = capFor(120); const a = capFor(120, br.propsA); const c = capFor(br.cycleC, br.propsA);
+  const bVal = br.bundleQual * br.bundleWin * br.bundleValue; const total = c.bookings + bVal;
+  const wk = L.weeks; const propsActual = wk.length ? wk.reduce((s, w) => s + (+w.proposals || 0), 0) / wk.length : 0;
+  const proven = { a: propsActual >= br.propsA, c: br.actual.cycle !== '' && +br.actual.cycle > 0 && +br.actual.cycle <= br.cycleC, b: +br.actual.bundles >= br.bundleQual };
+  const forecast = base.bookings + (proven.a ? a.bookings - base.bookings : 0) + (proven.a && proven.c ? c.bookings - a.bookings : 0) + (proven.b ? bVal : 0);
+  return { r, t, base, a, c, bVal, total, propsActual, proven, forecast, needPerWeek: base.cutoff ? Math.ceil(r.qualNeeded / base.cutoff) : 0 };
+}
+function waterfall(x) {
+  const steps = [['Base', x.base.bookings, 0], ['A · Agents', x.a.bookings - x.base.bookings, x.base.bookings], ['C · Faster delivery', x.c.bookings - x.a.bookings, x.a.bookings], ['B · Bundles', x.bVal, x.c.bookings]];
+  const mx = Math.max(x.total, x.t) * 1.08; const w = 640, h = 220, top = 20, bot = 40; const y = (v) => top + (1 - v / mx) * (h - top - bot); const bw = 110, gap = 36;
+  return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img" aria-label="bridge to target">${steps.map(([l, v, from], i) => `<rect x="${40 + i * (bw + gap)}" y="${y(from + v)}" width="${bw}" height="${Math.max(1, y(from) - y(from + v))}" class="${i ? 'pos' : 'base'}"><title>${l}: ${thb(v)}</title></rect><text x="${40 + i * (bw + gap) + bw / 2}" y="${y(from + v) - 6}" text-anchor="middle" class="ax">${i ? '+' : ''}${thb(v).replace('THB ', '')}</text><text x="${40 + i * (bw + gap) + bw / 2}" y="${h - 18}" text-anchor="middle" class="ax">${l}</text>`).join('')}<line x1="30" x2="${w - 10}" y1="${y(x.t)}" y2="${y(x.t)}" class="tline"/><text x="32" y="${y(x.t) - 6}" class="ax">Target ${thb(x.t).replace('THB ', '')}</text></svg>`;
+}
+V.path = () => { const x = bridge(); const br = L.bridge; const r = x.r;
+  return `<h2>Path to THB 12m — what it takes, where we stop, how we close the gap</h2>
+  <div class="grid2">${card('Step 1 · What 12m requires', table(['', 'Need', 'Have'], [['Wins at ' + thb(B().dealSize) + ' average deal', r.wins, '0 signed'], ['Qualified deals at ' + pct(B().winRate, 0) + ' win rate', r.qualNeeded, B().qualified + ' · gap ' + r.gapQual], ['New discoveries ← leads (observed rates)', r.discNeeded + ' ← ' + r.leadsNeeded, B().discPerWeek + ' workshops a week'], ['Last week to propose (120-day cycle)', 'week ' + x.base.cutoff, ''], ['Proposals by then', r.qualNeeded + ' (' + x.needPerWeek + ' a week)', `<b class="neg-t">${x.base.slots} (${B().propPerWeek} a week)</b>`]]))}
+  ${card('Step 2 · Where today’s capacity stops', `<p class="big">${thb(x.base.bookings)}</p><p>${x.base.slots} proposals × ${pct(B().winRate, 0)} = ${n1(x.base.wins)} wins. Bottleneck: <b>${x.base.binding.toLowerCase()}</b>. Even with unlimited proposals, 2 workshops a week cap qualified deals at <b>${x.base.available}</b> — so adding people to proposals alone can’t reach ${r.qualNeeded}.</p><p class="note">Pipeline today: ${thb(r.unweighted)} unweighted · ${thb(r.weighted)} weighted · ${thb(r.committed)} committed.</p>`)}</div>
+  ${card('Step 3 · Close the gap — three levers, each with agents doing the work', waterfall(x) + table(['Lever', 'What changes', 'Who does the work', 'Setting', 'Bookings'], [
+    ['<b>A · More proposals</b>', 'Agents draft research, outreach, meeting prep and proposals from a standard pilot template; Solution reviews instead of writing.', 'Scout, Kla, Jai, Plan, Kom', `${inp('bridge.propsA', 'num', 'class="sm"')} proposals / week`, '+' + thb(x.a.bookings - x.base.bookings)],
+    ['<b>C · Faster delivery</b>', 'Fixed 2-week Phase 0, ready-made journeys and data template; result shown by week 6. Lower risk and faster value shorten the buying decision — and the last qualify week moves out.', 'Prom (data check day 1), Tor (readout + expansion case)', `${inp('bridge.cycleC', 'num', 'class="sm"')} -day cycle`, '+' + thb(x.c.bookings - x.a.bookings)],
+    ['<b>B · Ready-to-sell bundles</b>', 'Fixed-price packages from existing products (e.g. Growth X-Ray + AIEM Data). Sold on a price list to existing AIEM clients and partner leads — no custom proposal, no workshop slot.', 'Kom prices it; partner or client team does discovery', `${inp('bridge.bundleQual', 'num', 'class="sm"')} qualified × ${inp('bridge.bundleWin', 'pct')}`, '+' + thb(x.bVal)],
+    ['<b>Total plan</b>', '', '', '', `<b>${thb(x.total)}</b> ${x.total >= x.t ? badge(true, 'covers target' + (x.total > x.t ? ' + ' + thb(x.total - x.t).replace('THB ', '') + ' buffer' : '')) : badge(false, '', 'short ' + thb(x.t - x.total))}`],
+  ]))}
+  ${card('Is each lever real yet? Proof by day 60', table(['Lever', 'Target', 'Actual', 'Status'], [
+    ['A · Proposals a week', br.propsA, n1(x.propsActual) + ' <span class="note">(from weekly tracker)</span>', x.proven.a ? badge(true, 'Proven') : '<span class="tag hyp">Not yet</span>'],
+    ['C · Days from qualified to signed', '≤ ' + br.cycleC, inp('bridge.actual.cycle', 'num', 'class="sm" placeholder="days"'), x.proven.c ? badge(true, 'Proven') : '<span class="tag hyp">Not yet</span>'],
+    ['B · Qualified bundle deals', br.bundleQual, inp('bridge.actual.bundles', 'num', 'class="sm"'), x.proven.b ? badge(true, 'Proven') : '<span class="tag hyp">Not yet</span>'],
+  ]) + `<div class="kpis k2">${kpi('Committed', thb(x.base.bookings), 'today’s capacity')}${kpi('Forecast now', thb(x.forecast), 'base + proven levers only', x.forecast >= x.t ? 'ok' : 'warn')}${kpi('Plan if all levers hold', thb(x.total), '', x.total >= x.t ? 'ok' : 'bad')}</div>`)}
+  ${plain(`12m needs ${r.qualNeeded} qualified deals proposed by week ${x.base.cutoff}; today we can propose ${x.base.slots}, so the honest base is ${thb(x.base.bookings)}. Agents double proposals (A), faster delivery shortens the cycle so more deals fit in the six months (C), and fixed-price bundles add deals that use no workshop or proposal slot (B). The plan carries a buffer because levers slip. The forecast moves up only when a lever is proven in the weekly numbers — never on hope.`)}
+  <p class="note">Upside not counted: with a 6-week pilot, a deal signed by week 13 can reach readout by week 19, so Tor’s expansion case could sign a rollout before month 6. Counted only when signed.</p>`; };
 
 V.agents = () => {
   const pc = podCapacity();
   return `<h2>Agent pod — an Enterprise Sales Pack for a 3.5-person team</h2>
-  <p class="sub">The pod is 2 BD, 1 Solution consultant and 0.5 Marketing. AIEM already sells to consumers in chat (Win, with a Mini-CRM and follow-ups). These five roles cover what it does not yet do — consultative B2B selling — proposed as an <b>Enterprise Sales Pack</b> on AIEM’s Panya. <b>Sell AIEM with AIEM:</b> Jenosize’s own pod runs it first and becomes case study #1. Here the roles run on built-in playbooks; switch on Live AI to have Claude polish a draft.</p>
+  <p class="sub">The pod is 2 BD, 1 Solution consultant and 0.5 Marketing. AIEM already sells to consumers in chat (Win, with a Mini-CRM and follow-ups). Seven proposed roles cover what it does not yet do: the <b>Enterprise Sales Pack</b> (Scout, Kla, Jai, Plan, Kom) adds selling capacity, and the <b>Fast-track pair</b> (Prom, Tor) speeds delivery and expansion — to validate with the AIEM product team. <b>Sell AIEM with AIEM:</b> Jenosize’s own pod runs it first and becomes case study #1. Here the roles run on built-in playbooks; switch on Live AI to have Claude polish a draft.</p>
   <div class="kpis">${kpi('Hours a week returned', n1(pc.saved), 'estimate — edit below', 'warn')}${kpi('Pod works like', n1(3.5 + pc.fte) + ' people', '3.5 + ' + n1(pc.fte) + ' from agents')}${kpi('Proposals a week', '1 → ' + pc.propsAfter, 'the bottleneck', 'ok')}${kpi('Realistic bookings', thb(pc.before) + ' → ' + thb(pc.after), '120-day cycle', 'ok')}</div>
   ${card('Capacity assumptions (to prove in the first 60 days)', table(['Task', 'Role', 'Hours / week today', 'Share agent removes', 'Hours saved'], pc.rows.map((r) => [esc(r.label), r.role, inp(`hours.${r.k}.base`, 'num', 'class="sm"'), inp(`hours.${r.k}.cut`, 'pct'), n1(r.saved)])) + '<p class="note">These are assumptions, not results. The day-60 milestone is to measure them on real deals.</p>')}
   <div class="agents">${Object.entries(AGENTS).map(([k, a]) => { const o = L.agentOut[k]; return `<section class="card agent"><div class="ah"><h3>${a.name}</h3><button data-act="agent:${k}" class="run">Run</button></div><p class="role">${a.hand}</p><p class="jd">Hands to: ${a.hands}</p><p class="jd">JD: ${a.jd}</p><details ${o ? '' : 'open'}><summary>Inputs</summary>${a.form()}</details>${o ? `<div class="aout">${o.html}${AIKEY ? `<button data-act="ai:${k}">✦ Improve with Live AI</button>` : ''}${o.ai ? (o.ai.status === 'done' ? `<div class="doc ai"><b>AI draft — check before use</b>${o.ai.added.length ? `<p class="flags">New numbers not in the template: ${o.ai.added.map(esc).join(', ')} — verify or remove.</p>` : '<p class="note">Check passed: no new numbers added.</p>'}<pre>${esc(o.ai.text)}</pre></div>` : `<p class="note">${esc(o.ai.status)}</p>`) : ''}</div>` : ''}</section>`; }).join('')}</div>
@@ -877,12 +962,12 @@ V.answers = () => { const e = Engine.economics(L.structures[0]), a = Engine.econ
     ['Part 1', '30/60/90 GTM experiment', 'THB 300k: assets, CxO roundtable, partner event; scale if ≥40% of discoveries qualify + 1 paid Phase 0', 'Deck 5'],
     ['Part 1', 'Why it repeats', RECIPES.length + ' offers built from existing Jenosize products; same measurement kit; pilot converts to the AIEM Data package (Nara + Panya)', 'Deck 2, 5 · Reusable solutions'],
     ['Part 2', 'Reconcile THB 12m', r.wins + ' wins → ' + r.qualNeeded + ' qualified; ' + thb(r.unweighted) + ' unweighted · ' + thb(r.weighted) + ' weighted · ' + thb(r.committed) + ' committed', 'Deck 6 · Funnel & tracking'],
-    ['Part 2', 'What can really close', thb(capFor(120).bookings) + ' at 1 proposal/week; ' + thb(pc.after) + ' with the agent pod (assumption)', 'Deck 6 · Funnel · Agent pod'],
+    ['Part 2', 'What can really close', (() => { const x = bridge(); return 'Commit ' + thb(x.base.bookings) + '; path to ' + thb(x.total) + ' via agents (+' + thb(x.a.bookings - x.base.bookings) + '), faster delivery (+' + thb(x.c.bookings - x.a.bookings) + '), bundles (+' + thb(x.bVal) + ')'; })(), 'Deck 6 · Path to 12m'],
     ['Part 2', 'Pilot decision', 'Renegotiate: ' + pct(e.contributionPct) + ', ' + thb(e.netPreAcc) + ' cash. Alt A ' + pct(a.contributionPct) + ' / ' + thb(a.netPreAcc) + ' · Alt B ' + pct(b.contributionPct) + ' / ' + thb(b.netPreAcc), 'Deck 7 · Deal check'],
     ['Part 2', 'Discount + fixed 6-week go-live', 'Trade scope or timing, never margin and risk together', 'Deck 8 · Deal check'],
     ['Part 2', 'Weekly scorecard', 'Activity tracked weekly vs plan; bookings, revenue, gross profit and cash kept separate', 'Deck 8 · Funnel & tracking'],
     ['Part 3', 'Team rhythm, handover, rainmaker, partners', 'Mon pipeline · Wed proposals · 48h escalation · 7-field handover · one “sourced by” per deal', 'Deck 9'],
-    ['Part 3', 'Usable reusable asset', 'This Deal Desk + Enterprise Sales Pack (Scout, Kla, Jai, Plan, Kom): sample I/O, instructions, checks, owner, monthly learning', 'Whole tool · Checks'],
+    ['Part 3', 'Usable reusable asset', 'This Deal Desk + 7 agent roles (Sales Pack + Fast-track pair): sample I/O, instructions, checks, owner, monthly learning', 'Whole tool · Checks'],
     ['Part 3', 'Past-work example', 'Sanitized own record, labelled', 'Deck 10'],
   ];
   return `<h2>Answer sheet — every requirement, one line</h2><p class="sub">Calculated live: change an input anywhere and the numbers here change too.</p>${table(['Part', 'Requirement', 'Answer', 'Where'], rows.map((x) => x.map(esc)))}`; };
@@ -895,6 +980,10 @@ V.tests = () => { const res = Tests(Engine);
     ['Outreach never invents numbers (EN + TH)', ['EN', 'TH'].every((lg) => { const keep = L.out.lang; L.out.lang = lg; const t = AGENTS.outreach.run().text; L.out.lang = keep; return !/\d+%|THB/.test(t); })],
     ['Proposal agent blocks sending when baseline or data access is missing', (() => { const k = { ...L.prop }; L.prop.baseline = false; const o = AGENTS.proposal.run(); L.prop = k; return /Not ready/.test(o.html); })()],
     ['Weekly tracker plan is feasible or flagged', plan().valid],
+    ['Path to 12m: bridge adds up (base + levers = total)', (() => { const x = bridge(); return Math.abs(x.base.bookings + (x.a.bookings - x.base.bookings) + (x.c.bookings - x.a.bookings) + x.bVal - x.total) < 1; })()],
+    ['Path to 12m: forecast never exceeds the plan', (() => { const x = bridge(); return x.forecast <= x.total + 1; })()],
+    ['Prom flags missing consent and LINE IDs', (() => { const o = AGENTS.ready.run(); return /GAP/.test(o.html); })()],
+    ['Tor recommends Stop when there is no lift', (() => { const k = { ...L.readout }; L.readout.tAfter = L.readout.tBefore; L.readout.hAfter = L.readout.hBefore; const o = AGENTS.readout.run(); L.readout = k; return /Stop/.test(o.html); })()],
   ];
   return `<h2>Checks</h2><div class="kpis k2">${kpi('Number tests', res.filter((x) => x.pass).length + ' / ' + res.length, 'every deck figure re-derived', res.every((x) => x.pass) ? 'ok' : 'bad')}${kpi('Live checks', live.filter((x) => x[1]).length + ' / ' + live.length, 'your data and the agents', live.every((x) => x[1]) ? 'ok' : 'warn')}</div>
   ${card('Live checks', table(['Check', 'Result'], live.map(([n, ok]) => [esc(n), badge(ok)])))}${card('Number tests', table(['Group', 'Test', 'Expected', 'Got', ''], res.map((t) => [t.group, esc(t.name), fmtT(t.want), fmtT(t.got), badge(t.pass)])))}`; };
@@ -905,9 +994,9 @@ const TOUR = [
   ['start', 'The goal', 'Act as the Head from day 1: shape an offer, sell it profitably, run the team, leave a reusable asset.', () => 'Sign ' + thb(B().target) + ' in 6 months with a pod of 2 BD, 1 Solution, 0.5 Marketing. Scoring: 40% growth thesis, 30% commercial decisions, 30% team system.'],
   ['deal', 'Decide on the pilot', 'Contribution, upfront cash, exposure before acceptance; accept, renegotiate or decline; two alternatives.', () => { const e = Engine.economics(L.structures[0]); return 'Renegotiate. As offered: ' + pct(e.contributionPct) + ' and ' + thb(e.netPreAcc) + ' of our cash before acceptance. Click Alt A to see the fix.'; }],
   ['deal', 'Answer the discount request', '15% off and a fixed 6-week go-live before discovery.', () => 'Trade scope or timing, never margin and risk together.'],
-  ['funnel', 'Reconcile the target', 'Reconcile THB 12m with the funnel and capacity; what can really close?', () => recon().qualNeeded + ' qualified deals needed, ' + B().qualified + ' in hand. Realistic: ' + thb(capFor(120).bookings) + '.'],
+  ['path', 'Reconcile the target', 'Reconcile THB 12m with the funnel and capacity; what can really close?', () => { const x = bridge(); return recon().qualNeeded + ' qualified deals needed, ' + B().qualified + ' in hand. Today’s capacity: ' + thb(x.base.bookings) + '. Three levers close the gap — more proposals, faster delivery, ready-to-sell bundles — to ' + thb(x.total) + '. Forecast rises only as each lever is proven.'; }],
   ['funnel', 'Track the funnel weekly', 'Weekly scorecard; growth operating system.', () => 'Plan backwards to calls, then enter each week’s numbers. “Behind” goes to the top of Monday’s review.'],
-  ['agents', 'Add extra hands', 'A 3.5-person pod with limited delivery capacity.', () => { const pc = podCapacity(); return 'Five proposed AIEM roles for B2B selling (Scout, Kla, Jai, Plan, Kom) return ~' + n1(pc.saved) + ' hours a week; proposals 1 → ' + pc.propsAfter + ' a week; bookings ' + thb(pc.before) + ' → ' + thb(pc.after) + ' (assumption to prove by day 60). Jenosize’s own pod runs them first — case study #1.'; }],
+  ['agents', 'Add extra hands', 'A 3.5-person pod with limited delivery capacity.', () => { const pc = podCapacity(); return 'Seven proposed AIEM roles — five for selling, two for faster delivery (Prom, Tor) — return ~' + n1(pc.saved) + ' hours a week; proposals 1 → ' + pc.propsAfter + ' a week; bookings ' + thb(pc.before) + ' → ' + thb(pc.after) + ' (assumption to prove by day 60). Jenosize’s own pod runs them first — case study #1.'; }],
   ['recipes', 'Reuse what exists', 'Why the offer is repeatable, not bespoke.', () => RECIPES.length + ' offers built from existing Jenosize products, each ending in a recurring product such as an AIEM package.'],
   ['answers', 'See every answer', 'All requirements, one line each.', () => 'Done. The Checks page proves every number.'],
 ];

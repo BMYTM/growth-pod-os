@@ -18,6 +18,8 @@ const LITE_SEED = () => ({
     discovery: { label: 'Discovery meeting prep', role: 'BD + Solution', base: 4, cut: 0.5 },
     proposal: { label: 'Detailed proposal writing', role: 'Solution', base: 12, cut: 0.5 },
     dealdesk: { label: 'Deal checks, approvals & forecast', role: 'Finance + Head', base: 4, cut: 0.6 },
+    ready: { label: 'Client data checks before Phase 0', role: 'Solution + Engineering', base: 6, cut: 0.5 },
+    readout: { label: 'Pilot readout & expansion case', role: 'PM + BD', base: 4, cut: 0.5 },
   },
   accounts: [ // fictional sample accounts — no real companies
     { name: 'Retail Group A', sector: 'retail', outlets: 80, line: true, loyalty: false, trigger: 'New CMO hired this year' },
@@ -40,6 +42,11 @@ const LITE_SEED = () => ({
     { name: 'Fashion Group E', stage: 'Discovery', days: 6, next: 'Send data checklist', value: 2000000, agents: 1 },
   ],
   delivery: { hoursPerWeek: 120, setupPerAgent: 371, setupWeeks: 8 },
+  // ---------- Path to 12m: levers (assumptions to prove by day 60) ----------
+  bridge: { propsA: 2, cycleC: 90, bundleQual: 4, bundleWin: 0.25, bundleValue: 2000000, actual: { cycle: '', bundles: 0 } },
+  // ---------- Fast-track pair: Prom (data readiness) and Tor (readout & expansion) ----------
+  ready: { account: 'Retail Group A', cols: 'member_id, phone, store_id, txn_date, receipt_no, net_amount, sku', months: 14, consent: false, lineIds: false, owner: true },
+  readout: { account: 'Retail Group A', tBefore: 0.22, tAfter: 0.265, hBefore: 0.22, hAfter: 0.23, minLift: 0.02, members: 1500, marginVisit: 180, stores: 70, roi: 2 },
   agentOut: {},
   weekly: { forecastCall: 4000000 },
 });
