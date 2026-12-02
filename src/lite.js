@@ -432,7 +432,7 @@ const ACT = {
   reset: async () => { if (await ask('Reset everything to the assignment demo?', '', false)) { L = LITE_SEED(); } },
 };
 function go(t) { if (cur !== t) location.hash = t; }
-function nav() { $('#nav').innerHTML = `<button data-act="tour" class="tourbtn">▶ Tour (5 min)</button>` + TABS.map(([k, l], i) => `<a href="#${k}" class="${k === cur ? 'on' : ''}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${l}</a>`).join('') + `<div class="ng">More</div><a href="full/"><span class="num">↗</span>Full system (15 pages)</a>`; }
+function nav() { $('#nav').innerHTML = `<button data-act="tour" class="tourbtn">▶ Tour (5 min)</button>` + TABS.map(([k, l], i) => `<a href="#${k}" class="${k === cur ? 'on' : ''}"><span class="num">${String(i + 1).padStart(2, '0')}</span>${l}</a>`).join('') + `<div class="ng">More</div><a href="growth-command/"><span class="num">↗</span>Growth Command (end to end)</a><a href="full/"><span class="num">↗</span>Full system (15 pages)</a>`; }
 function refresh() { const y = window.scrollY; nav(); $('#main').innerHTML = tourBar() + V[cur](); window.scrollTo(0, y); }
 function render() { if (!V[cur]) cur = 'start'; nav(); $('#main').innerHTML = tourBar() + V[cur](); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', () => { cur = location.hash.slice(1); render(); });

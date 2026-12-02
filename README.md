@@ -2,7 +2,7 @@
 
 A small working tool built for the Jenosize *Head of Business Growth Architect & Solution Consulting* test assignment.
 
-**Live:** https://bmytm.github.io/growth-pod-os/ · **Full system:** https://bmytm.github.io/growth-pod-os/full/
+**Live:** https://bmytm.github.io/growth-pod-os/ · **Growth Command (end to end):** https://bmytm.github.io/growth-pod-os/growth-command/ · **Full system:** https://bmytm.github.io/growth-pod-os/full/
 
 Fictional assignment inputs only. Sample accounts are invented. No backend: data stays in the viewer's browser.
 
@@ -20,6 +20,9 @@ Press **▶ Tour**. Eight steps show what the brief asks, where to look, and the
 | Reusable solutions | Eight offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync, Retail Media Growth), each ending in a recurring product |
 | Answer sheet | Every requirement, one line, live |
 | Checks | 52 number tests + live checks on data and agents |
+
+## Growth Command (end to end)
+Seven screens on one fictional dataset: Signals → Account map (buying committee) → Engage (GTM activities, budget, cost per opportunity) → Pipeline (stage evidence, stale deals, three forecast views) → Deal (links to the Deal Desk) → Handover & expand (PM-accepted packet) → Weekly review (CEO one-page: activity, bookings, revenue, gross profit, cash; partner attribution counted once). Follow Retail Group A from first signal to CEO review. Rebuild: `python3 build_gc.py`.
 
 ## Agents
 Agents run on built-in playbooks and rules, so they work for anyone with no setup. Optional **Live AI**: paste your own Claude API key (kept in the tab's memory only, never saved) to have Claude polish a draft. Every AI draft sits next to the template and is checked for numbers that weren't in it.
