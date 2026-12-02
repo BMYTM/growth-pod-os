@@ -19,7 +19,7 @@ Press **▶ Tour**. Eight steps show what the brief asks, where to look, and the
 | Agent pod | Enterprise Sales Pack: five proposed AIEM roles for consultative B2B selling — Scout (account intelligence), Kla (outbound, Thai/English), Jai (discovery copilot), Plan (proposal & SOW), Kom (deal desk, delivery hours, forecast) — plus the Fast-track pair for delivery: Prom (client data readiness on day 1) and Tor (pilot readout and expansion case) |
 | Reusable solutions | Eight offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync, Retail Media Growth), each ending in a recurring product |
 | Answer sheet | Every requirement, one line, live |
-| Checks | 52 number tests + live checks on data and agents |
+| Checks | 57 number tests + live checks on data and agents |
 
 ## Growth Command (end to end)
 Seven screens on one fictional dataset: Signals → Account map (buying committee) → Engage (GTM activities, budget, cost per opportunity) → Pipeline (stage evidence, stale deals, three forecast views) → Deal (links to the Deal Desk) → Handover & expand (PM-accepted packet) → Weekly review (CEO one-page: activity, bookings, revenue, gross profit, cash; partner attribution counted once). Follow Retail Group A from first signal to CEO review. Rebuild: `python3 build_gc.py`.
