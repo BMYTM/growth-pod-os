@@ -13,7 +13,7 @@ Press **▶ Tour**. Eight steps show what the brief asks, where to look, and the
 | Page | What it does |
 |---|---|
 | Deal check | Tests the pilot and the alternatives: margin vs the 35% rule, cash before acceptance, the discount request — in plain words |
-| Client case | The client’s business case: break-even lift in 30-day repeat, extra gross profit, return and payback on year-1 cost, with a sensitivity table — illustrative numbers the client replaces in the Diagnostic |
+| Client case | The client’s business case: break-even lift in 30-day repeat, extra gross profit, return and payback on year-1 cost, with a sensitivity table — illustrative numbers the client replaces in the Retail Growth X-Ray |
 | Path to 12m | What THB 12m requires, where today’s capacity stops (THB 4m), and three levers that close the gap — more proposals (agents), faster delivery (shorter cycle), ready-to-sell bundles — with proof tracked by day 60; forecast rises only when a lever is proven |
 | Funnel & tracking | Reality check on THB 12m, plans backwards from target to weekly calls, meetings and discoveries (conversion rates editable), then tracks each week against plan |
 | Agent pod | Enterprise Sales Pack: five proposed AIEM roles for consultative B2B selling — Scout (account intelligence), Kla (outbound, Thai/English), Jai (discovery copilot), Plan (proposal & SOW), Kom (deal desk, delivery hours, forecast) — plus the Fast-track pair for delivery: Prom (client data readiness on day 1) and Tor (pilot readout and expansion case) |

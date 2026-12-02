@@ -360,8 +360,8 @@ const Tests = (E) => {
   t('Alt B', 'Contribution %', e.contributionPct, 0.3792, 0.0001);
   t('Alt B', 'Net cash before acceptance', e.netPreAcc, 762000);
   e = E.economics(diag);
-  t('Diagnostic', 'Contribution %', e.contributionPct, 0.40, 1e-6);
-  t('Diagnostic', 'Net cash before acceptance', e.netPreAcc, 120000);
+  t('Retail Growth X-Ray', 'Contribution %', e.contributionPct, 0.40, 1e-6);
+  t('Retail Growth X-Ray', 'Net cash before acceptance', e.netPreAcc, 120000);
   e = E.economics(disc);
   t('15% discount', 'Contribution %', e.contributionPct, 0.1647, 0.0001);
   t('15% discount', 'Net cash before acceptance', e.netPreAcc, -696000);
@@ -428,7 +428,7 @@ const SEED = () => ({
     { id: 'altA', name: 'Alt A: open at 2.9m, 40/30/30', price: 2900000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3, fundedPct: 0.6, guard: 0.35, note: 'Same scope and cost. Open at 2.9m (38.3%, THB 95k cost headroom above 35%); walk-away floor 2.75m (35.5%) only after Delivery validates cost. 40% before kickoff, 30% at data sign-off, 30% at acceptance. Partner paid as client pays — needs partner agreement.' },
     { id: 'altB', name: 'Alt B: same budget, less scope', price: 2400000, cost: 1250000, partnerPct: 0.1, partnerTiming: 'Pro-rata', pSign: 0.4, pMile: 0.3, pAcc: 0.3, fundedPct: 0.6, guard: 0.35, note: 'Scope cut (1 journey instead of 2). Target cost 1.25m leaves THB 70k headroom under the 1.32m cap; Delivery must re-estimate before offering.' },
     { id: 'disc', name: 'Client ask: 15% discount', price: 2040000, cost: 1500000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 0.2, pMile: 0, pAcc: 0.8, fundedPct: 0.6, guard: 0.35, note: '2.4m x 85%. Same scope, same cost.' },
-    { id: 'diag', name: 'Growth Diagnostic (2 weeks)', price: 300000, cost: 150000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 1, pMile: 0, pAcc: 0, fundedPct: 1, guard: 0.35, note: 'Proposed entry offer for the exercise, not a confirmed Jenosize price. Paid in full before kickoff. Credited against the pilot if signed within 60 days; bookings counted once.' },
+    { id: 'diag', name: 'Retail Growth X-Ray (2 weeks)', price: 300000, cost: 150000, partnerPct: 0.1, partnerTiming: 'Signing', pSign: 1, pMile: 0, pAcc: 0, fundedPct: 1, guard: 0.35, note: 'Proposed entry offer for the exercise, not a confirmed Jenosize price. Paid in full before kickoff. Credited against the pilot if signed within 60 days; bookings counted once.' },
   ],
 
   // ---------- Jenosize public offerings (jenosize.com, read 30 Nov 2026) ----------

@@ -35,8 +35,8 @@ const Tests = (E) => {
   t('Alt B', 'Contribution %', e.contributionPct, 0.3792, 0.0001);
   t('Alt B', 'Net cash before acceptance', e.netPreAcc, 762000);
   e = E.economics(diag);
-  t('Diagnostic', 'Contribution %', e.contributionPct, 0.40, 1e-6);
-  t('Diagnostic', 'Net cash before acceptance', e.netPreAcc, 120000);
+  t('Retail Growth X-Ray', 'Contribution %', e.contributionPct, 0.40, 1e-6);
+  t('Retail Growth X-Ray', 'Net cash before acceptance', e.netPreAcc, 120000);
   e = E.economics(disc);
   t('15% discount', 'Contribution %', e.contributionPct, 0.1647, 0.0001);
   t('15% discount', 'Net cash before acceptance', e.netPreAcc, -696000);
