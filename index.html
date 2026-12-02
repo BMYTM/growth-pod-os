@@ -406,7 +406,7 @@ if (typeof module !== 'undefined') module.exports = Tests;
 
 // ===== Seed data: assignment inputs (fictional) + Jenosize public offerings =====
 const SEED = () => ({
-  version: '1.0',
+  version: '1.2',
   meta: { owner: 'Head of Business Growth Architect & Solution Consulting', deputy: 'Solution Consultant', updated: '2026-12-01' },
 
   // ---------- Assignment inputs (from the brief; fictional) ----------
@@ -884,7 +884,7 @@ V.start = () => { const e = Engine.economics(L.structures[0]); const c = capFor(
   <div class="startbox"><div><b>New here?</b> The tour walks you through the assignment in 8 steps: what is asked, where to look, and the answer. About 5 minutes.</div><button data-act="tour" class="run big">Start the tour →</button></div>
   <div class="kpis">${kpi('Pilot as offered', pct(e.contributionPct), 'below the 35% rule', 'bad')}${kpi('Our cash at risk', thb(-e.netPreAcc), 'before the client accepts', 'bad')}${kpi('Realistic 6-month bookings', thb(c.bookings), 'target is ' + thb(B().target), 'warn')}${kpi('Path to 12m', thb(bridge().total), 'agents + faster delivery + bundles', 'ok')}</div>
   ${card('What is inside', table(['Page', 'What it does'], [['Deal check', 'Tests the pilot and alternatives: margin, cash, and the discount request — in plain words.'], ['Funnel & tracking', 'Works back from the target to weekly activity, then tracks each week against that plan.'], ['Path to 12m', 'What 12m requires, where capacity stops, and three levers that close the gap — with proof tracked by day 60.'], ['Agent pod', '7 working roles proposed for AIEM: the Enterprise Sales Pack (Scout, Kla, Jai, Plan, Kom) and the Fast-track pair (Prom, Tor).'], ['Reusable solutions', '8 offers built from Jenosize products (Growth Cloud, AIEM roles, HappyWork, SaleSync…), each ending in a recurring product.'], ['Answer sheet', 'Every assignment requirement in one line, live.'], ['Checks', 'Proof the numbers are right.']]))}
-  <div class="grid2">${card('How to use', '<ul><li>Fields with a blue border are inputs; everything else updates by itself.</li><li>Data stays in your browser only. Nothing is sent anywhere unless you switch on Live AI with your own key.</li><li>Version 1.0 · Owner: Solution consultant (team-owned) · Sponsor: Head of Solution Consulting · reviewed monthly from win/loss reasons.</li></ul>')}
+  <div class="grid2">${card('How to use', '<ul><li>Fields with a blue border are inputs; everything else updates by itself.</li><li>Data stays in your browser only. Nothing is sent anywhere unless you switch on Live AI with your own key.</li><li>Version 1.2 (same logic as Excel kit v1.2) · Owner: Head of Business Growth Architect &amp; Solution Consulting · Deputy: Solution consultant · reviewed monthly from win/loss reasons.</li><li>Learning: log each real win or loss in the Excel kit’s Learning_Log; after 3 real deals, learned cost overrun, win rate and cycle flow into pricing and pipeline automatically.</li></ul>')}
   ${card('Disclosure', '<ul><li>Assignment numbers are the brief’s fictional inputs. Sample accounts are invented.</li><li>Jenosize product names come from jenosize.com (read 30 Nov 2026); capabilities not stated there are marked “to confirm”.</li><li>Agents use built-in templates and rules by default. Claude (Anthropic) helped write the code; every number is re-checked on the Checks page.</li></ul>')}</div>`; };
 
 V.deal = () => {

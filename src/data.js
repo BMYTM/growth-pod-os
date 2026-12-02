@@ -1,6 +1,6 @@
 // ===== Seed data: assignment inputs (fictional) + Jenosize public offerings =====
 const SEED = () => ({
-  version: '1.0',
+  version: '1.2',
   meta: { owner: 'Head of Business Growth Architect & Solution Consulting', deputy: 'Solution Consultant', updated: '2026-12-01' },
 
   // ---------- Assignment inputs (from the brief; fictional) ----------
