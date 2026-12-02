@@ -166,7 +166,7 @@ const V = {
     const can = ready === S.pack.length;
     return `<h2>6 · Handover &amp; expand</h2><p class="sub">The PM accepts the deal-to-delivery packet before kickoff. Credit counts only after acceptance.</p>
     <div class="grid2">${card('Packet: Retail Group A (' + ready + '/' + S.pack.length + ')', tbl(['Item'], rows) + `<p style="margin-top:10px"><button data-act="accept" ${can ? '' : 'disabled'}>PM accepts handover</button> ${S.pmAccepted ? tag('Accepted', 'ok') : can ? '' : tag('Blocked: complete every item', 'bad')}</p>`)}
-    ${card('Expansion plays (owned by BD after go-live)', `<ul><li><b>Phase 2:</b> all 80 stores once mature cohorts beat the holdout (week 16–20).</li><li><b>Recurring:</b> convert to recurring Growth Cloud + AIEM.</li><li><b>Proof:</b> Marketing turns the readout into a case study for the next chain.</li></ul><p class="note">Owner of the KPI readout: PM. Owner of expansion: BD. Head reviews monthly.</p>`)}</div>
+    ${card('Expansion plays (owned by BD after go-live)', `<ul><li><b>Phase 2:</b> all 80 stores once mature cohorts beat the holdout (week 16–20).</li><li><b>Recurring:</b> convert to AIEM Data package (Nara + Panya, 3.28m yr 1).</li><li><b>Proof:</b> Marketing turns the readout into a case study for the next chain.</li></ul><p class="note">Owner of the KPI readout: PM. Owner of expansion: BD. Head reviews monthly.</p>`)}</div>
     ${why('“Clear handover and expansion accountability; technical sign-off stays with the technical owner.”', 'a rainmaker cannot skip the packet; the system blocks it, so coaching is about quality, not policing.')}`;
   },
   review() {
